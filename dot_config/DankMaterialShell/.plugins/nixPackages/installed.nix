@@ -46,5 +46,13 @@ let
         else
           null;
     };
+  # an attr that throws (an alias of a removed package) gets no version instead of failing the whole list
+  safe =
+    x:
+    let
+      i = info x;
+      r = builtins.tryEval (builtins.deepSeq i i);
+    in
+    if r.success then r.value else x // { version = null; };
 in
-map info (builtins.fromJSON items)
+map safe (builtins.fromJSON items)

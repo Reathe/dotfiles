@@ -33,7 +33,7 @@ nix fmt && nix flake check                                              # nix fi
 `nixos-rebuild switch` (or `build`) that succeeds. A few pieces have tests, each printing `ok` or failing:
 `nu .tests/zellij-repair.nu` (zellij session repair), `nu .tests/wine-menu-cleanup.nu` (removing Wine launcher
 entries whose shortcut is gone), `nu test-apply.nu` in
-`dot_config/DankMaterialShell/.plugins/nixPackages/` (its raf-user.nix edits), and `claude plugin test` for
+`dot_config/DankMaterialShell/.plugins/nixPackages/` (its raf-user.nix edits and channel updates), and `claude plugin test` for
 the jj-log mod (on a copy with `dot_claude-plugin` renamed to `.claude-plugin`).
 
 ## Architecture

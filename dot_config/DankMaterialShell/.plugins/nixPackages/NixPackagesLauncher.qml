@@ -25,6 +25,9 @@ Item {
     property real installedAt: 0
     property var updates: ({}) // attr -> newer version on its channel than flake.lock pins
     property real updatesAt: 0
+    // attr -> {stable, unstable}: versions in the nixpkgs flake.lock pins, which is what install and try give. Search
+    // shows each channel's tip, which can be newer or have a package the pin doesn't yet (null). null while unknown.
+    property var pins: ({})
 
     // DMS's default terminal (its setting, else $TERMINAL, else the first one installed); niri floats ghostty's app-id.
     // run.sh runs the action and, if it fails, offers the output to the agent through a notification.
@@ -87,6 +90,65 @@ Item {
         return p.stable + " (" + channels.unstable + " " + p.unstable + ")"
     }
 
+    // what a channel's tip has that its pin doesn't yet: "unstable 2.0 needs a channel update first"
+    function behind(p) {
+        return ["stable", "unstable"].filter(l => p.tip?.[l] && !p[l]).map(l => channels[l] + " " + p.tip[l] + " needs a channel update first").join(" · ")
+    }
+
+    // a profile has it from another module (programs.firefox, …): search's p.system is that profile entry's version for
+    // this pname, which only counts when this result has that version too (pinned or tip), since other packages share
+    // the pname (firefox-esr is "firefox" too)
+    function onSystem(p) {
+        return p.system != null && [p.stable, p.unstable, p.tip?.stable, p.tip?.unstable].includes(p.system)
+    }
+
+    // for a package on the system, once pins are known: {list, newer} for the list whose flake.lock pin it is (stable
+    // first: modules mostly use pkgs), newer being that channel's tip when it is past the pin
+    function systemList(p) {
+        const list = p.tip ? ["stable", "unstable"].find(l => p[l] === p.system) : undefined
+        return list ? { list: list, newer: p.tip[list] && newer(p.tip[list], p[list]) ? p.tip[list] : null } : null
+    }
+
+    // "Update 26.05 → 158.0.2: NixOS and every 26.05 package, listed before switching". A channel is one locked nixpkgs,
+    // so updating it moves everything from it (stable's also builds NixOS itself); the terminal lists every change first.
+    function updateText(list, to) {
+        return "Update " + channels[list] + (to ? " → " + to : "") + ": " + (list === "stable" ? "NixOS and every " : "every ") + channels[list] + " package, listed before switching"
+    }
+
+    // a newer than b, like nix's compareVersions on the usual versions: digit runs compare as numbers, a longer
+    // version wins a tie (158.0.1 over 158.0). Search's index can lag the lock, so the tip isn't always ahead.
+    function newer(a, b) {
+        const x = a.match(/\d+|[^\d.-]+/g) || [], y = b.match(/\d+|[^\d.-]+/g) || []
+        for (let i = 0; i < Math.max(x.length, y.length); i++) {
+            if (x[i] === y[i])
+                continue
+            if (x[i] === undefined || y[i] === undefined)
+                return y[i] === undefined
+            const m = Number(x[i]), n = Number(y[i])
+            return isNaN(m) || isNaN(n) ? x[i] > y[i] : m > n
+        }
+        return false
+    }
+
+    // p with the pinned versions once known, search's channel tips kept as p.tip
+    function pin(p) {
+        const v = pins[p.attr]
+        return v ? Object.assign({}, p, v, { tip: p.tip || p }) : p
+    }
+
+    // asks for the pinned versions of the shown results not asked for yet; one run at a time, the next starts when it ends
+    function checkPins() {
+        const attrs = results.map(p => p.attr).filter(a => !(a in pins))
+        if (pinCheck.running || attrs.length === 0)
+            return
+        const next = Object.assign({}, pins)
+        for (const a of attrs)
+            next[a] = null
+        pins = next
+        pinCheck.command = ["nu", script, "pinned"].concat(attrs)
+        pinCheck.running = true
+    }
+
     // packages marked from the context menu (right-click / Menu / F10 then Enter), applied in one rebuild. Only that
     // menu keeps the launcher open: DMS closes it after Enter or a Tab-panel action, whatever the plugin does
     property var selection: [] // [{attr, op: "stable" | "unstable" | "remove", pkg}]
@@ -113,9 +175,9 @@ Item {
         return list === "stable" ? "unstable" : "stable"
     }
 
-    // " 1.2.3" when that list's version is known
+    // " 1.2.3" once that list's pinned version is known: a channel's tip may not be what install and try give
     function ver(p, list) {
-        return p[list] ? " " + p[list] : ""
+        return p.tip && p[list] ? " " + p[list] : ""
     }
 
     // while something is selected: an Apply line, then the selected packages whatever the search, then the rest
@@ -136,12 +198,14 @@ Item {
     }
 
     function toItem(p, i) {
+        p = pin(p)
         const s = selected(p.attr)
-        const up = p.installed ? updates[p.attr] : null
+        const sys = onSystem(p)
+        const up = p.installed ? updates[p.attr] : sys ? systemList(p)?.newer : null
         return {
             name: p.attr,
-            icon: s ? (s.op === "remove" ? "material:remove_circle" : p.installed ? "material:swap_horiz" : "material:add_circle") : up ? "material:upgrade" : p.installed ? "material:check_circle" : "material:package_2",
-            comment: [s ? "selected: " + opLabel(s) : "", versions(p), up ? "update available: " + up : "", p.installed ? "installed (" + channels[p.installed] + ")" : "", p.description].filter(s => s).join(" · "),
+            icon: s ? (s.op === "remove" ? "material:remove_circle" : p.installed ? "material:swap_horiz" : "material:add_circle") : up ? "material:upgrade" : p.installed || sys ? "material:check_circle" : "material:package_2",
+            comment: [s ? "selected: " + opLabel(s) : "", versions(p), behind(p), up ? "update available: " + up : "", p.installed ? "installed (" + channels[p.installed] + ")" : "", sys ? "on the system " + p.system + ", not from raf-user.nix" : "", p.description].filter(s => s).join(" · "),
             action: "show",
             pkg: p,
             categories: ["Nix packages"],
@@ -177,8 +241,10 @@ Item {
         if (!depCheck.running && Date.now() - depsAt > 10000)
             depCheck.running = true
         // a channel moves at most a few times a day and nix re-fetches it hourly: no need to check often
-        if (!updateCheck.running && Date.now() - updatesAt > 60000)
+        if (!updateCheck.running && Date.now() - updatesAt > 60000) {
             updateCheck.running = true
+            pins = ({}) // flake.lock may have moved since (an update): ask again
+        }
         return withError(withMissing(withSelection(viewItems(query))))
     }
     function viewItems(query) {
@@ -203,6 +269,7 @@ Item {
             return [hint("Searching for “" + q + "”…")]
         if (results.length === 0)
             return [hint("No packages found for “" + q + "”")]
+        checkPins()
         return results.map(toItem)
     }
 
@@ -237,7 +304,7 @@ Item {
             } else if (p.installed) {
                 actions.push({ icon: "remove_circle", text: "Select for removal", action: () => root.select(p, "remove") })
                 actions.push({ icon: "swap_horiz", text: "Select to switch to " + channels[other(p.installed)] + ver(p, other(p.installed)), action: () => root.select(p, other(p.installed)) })
-            } else {
+            } else if (!onSystem(p)) {
                 if (p.stable)
                     actions.push({ icon: "add_circle", text: "Select to install (" + channels.stable + ")", action: () => root.select(p, "stable") })
                 if (p.unstable)
@@ -248,18 +315,25 @@ Item {
         if (p.installed) {
             actions.push({ icon: "delete", text: "Uninstall now", closeLauncher: true, action: () => terminal(["uninstall", p.attr]) })
             actions.push({ icon: "swap_horiz", text: "Switch to " + channels[other(p.installed)] + ver(p, other(p.installed)) + " now", closeLauncher: true, action: () => terminal(["install", p.attr, other(p.installed)]) })
-            actions.push({ icon: "system_update_alt", text: "Update " + channels[p.installed] + (updates[p.attr] ? " now → " + updates[p.attr] : " now") + " (all its packages)", closeLauncher: true, action: () => terminal(["update", p.installed]) })
+            actions.push({ icon: "system_update_alt", text: updateText(p.installed, updates[p.attr]), closeLauncher: true, action: () => terminal(["update", p.installed]) })
             actions.push({ icon: "edit", text: "Edit in raf-user.nix", closeLauncher: true, action: () => terminal(["edit", p.attr]) })
+        } else if (onSystem(p)) {
+            // already there from another module: no second copy, but its channel can be updated and its module edited
+            const sl = systemList(p)
+            if (sl)
+                actions.push({ icon: "system_update_alt", text: updateText(sl.list, sl.newer), closeLauncher: true, action: () => terminal(["update", sl.list]) })
+            if (p.defined)
+                actions.push({ icon: "edit", text: "Edit in " + p.defined.file.split("/").pop() + ":" + p.defined.line, closeLauncher: true, action: () => terminal(["edit", p.attr]) })
         } else {
             if (p.stable)
-                actions.push({ icon: "download", text: "Install " + p.stable + " now (" + channels.stable + ")", closeLauncher: true, action: () => terminal(["install", p.attr, "stable"]) })
+                actions.push({ icon: "download", text: "Install" + ver(p, "stable") + " now (" + channels.stable + ")", closeLauncher: true, action: () => terminal(["install", p.attr, "stable"]) })
             if (p.unstable)
-                actions.push({ icon: "new_releases", text: "Install " + p.unstable + " now (" + channels.unstable + ")", closeLauncher: true, action: () => terminal(["install", p.attr, "unstable"]) })
+                actions.push({ icon: "new_releases", text: "Install" + ver(p, "unstable") + " now (" + channels.unstable + ")", closeLauncher: true, action: () => terminal(["install", p.attr, "unstable"]) })
         }
         // each channel's version without installing it; for an installed package, the other channel's
         for (const list of ["stable", "unstable"]) {
             if (p[list] && p.installed !== list)
-                actions.push({ icon: "science", text: "Try " + p[list] + " in a shell (" + channels[list] + ")", closeLauncher: true, action: () => terminal(["try", p.attr, list]) })
+                actions.push({ icon: "science", text: "Try" + ver(p, list) + " in a shell (" + channels[list] + ")", closeLauncher: true, action: () => terminal(["try", p.attr, list]) })
         }
         if (p.homepage)
             actions.push({ icon: "open_in_new", text: "Open homepage", closeLauncher: true, action: () => Qt.openUrlExternally(p.homepage) })
@@ -319,6 +393,21 @@ Item {
                 PluginService.requestLauncherUpdate("nixPackages")
             }
         }
+    }
+
+    // not through reply(): a failure here leaves the versions out, not an error line
+    Process {
+        id: pinCheck
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    root.pins = Object.assign({}, root.pins, JSON.parse(text))
+                } catch (e) {}
+                PluginService.requestLauncherUpdate("nixPackages")
+            }
+        }
+        // results that came in while it ran (a newer search) are asked for now
+        onExited: root.checkPins()
     }
 
     // sh, not nu: it has to work when nu is the thing missing
