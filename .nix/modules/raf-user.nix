@@ -262,4 +262,25 @@
       RestartSec = 5;
     };
   };
+
+  # Wine never removes the launcher entries and icons it makes for Start Menu and Desktop shortcuts: drop those
+  # whose shortcut is gone each time the shortcut folders change (an uninstall), and at login.
+  # shortcut: subfolders aren't watched, so a shortcut deleted from a folder that stays waits for the next run
+  systemd.user.services.wine-menu-cleanup = {
+    description = "Remove Wine launcher entries whose shortcut is gone";
+    wantedBy = [ "default.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${unstable.nushell}/bin/nu -n ${./wine-menu-cleanup.nu}";
+    };
+  };
+  systemd.user.paths.wine-menu-cleanup = {
+    wantedBy = [ "default.target" ];
+    pathConfig.PathChanged = [
+      "/home/raf/.wine/drive_c/ProgramData/Microsoft/Windows/Start Menu/Programs"
+      "/home/raf/.wine/drive_c/users/raf/AppData/Roaming/Microsoft/Windows/Start Menu/Programs"
+      "/home/raf/.wine/drive_c/users/Public/Desktop"
+      "/home/raf/Desktop"
+    ];
+  };
 }
