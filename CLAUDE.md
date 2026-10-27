@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The chezmoi **source directory** for personal dotfiles (`~/.local/share/chezmoi`), covering both a NixOS
 desktop and a Windows machine from one tree. It is not an application — nothing is "built"; source files
-are *rendered and applied* into `$HOME` by chezmoi, and on NixOS a subset also feeds a NixOS flake.
+are _rendered and applied_ into `$HOME` by chezmoi, and on NixOS a subset also feeds a NixOS flake.
 
 VCS is **jj** colocated with git (`git status` shows detached HEAD — that is normal, use `jj st` / `jj log`).
 
@@ -44,14 +44,14 @@ the jj-log mod (on a copy with `dot_claude-plugin` renamed to `.claude-plugin`).
    `*.tmpl`, `run_*`.
 2. **Nix path** — `flake.nix` + `.nix/` define `nixosConfigurations.nixos`. Because `.nix/` and
    `flake.nix` start with a dot or are listed in `.chezmoiignore`, chezmoi never copies them into
-   `$HOME`; they are consumed *in place* from the source dir by `nh os switch <sourceDir>` (a plain path,
+   `$HOME`; they are consumed _in place_ from the source dir by `nh os switch <sourceDir>` (a plain path,
    so Nix reads it as `git+file` and copies only tracked files, not `.jj` or `.claude/worktrees`).
 
 The two paths are joined by `run_onchange_before_linux1_install-packages.sh.tmpl` (NixOS only): it embeds
 `sha256sum` of `flake.lock`, `flake.nix`, `.chezmoitemplates/kanata.kbd` and each `.nix/` file as
 comments, so **editing any of them changes the script's content hash and `chezmoi apply` re-runs the
 rebuild automatically**. The files are listed one by one: **a new `.nix` file needs its own hash line**,
-or edits to it alone won't trigger a rebuild.
+or edits to it alone won't trigger a rebuild (`nix flake check` catches a missing one).
 
 ### Packages outside NixOS: mise
 
@@ -97,7 +97,7 @@ and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages 
 
 Platform differences are expressed in three places — check all three when adding a config:
 
-- `.chezmoiignore` (templated) decides which *files* exist per OS/distro, e.g. `.config/kanata` is
+- `.chezmoiignore` (templated) decides which _files_ exist per OS/distro, e.g. `.config/kanata` is
   ignored on NixOS (kanata is configured by the NixOS module instead), `.config/opencode` on non-NixOS.
 - Inline `{{ if eq .chezmoi.os "windows" }}` blocks inside `*.tmpl` files.
 - Separate `run_*_windows*` / `run_*_linux*` scripts.
@@ -107,7 +107,7 @@ Platform differences are expressed in three places — check all three when addi
 Several configs need to stay editable live and be valid for their tool's own schema/LSP:
 `dot_config/jj/symlink_config.toml.tmpl` renders to a symlink pointing back at
 `<sourceDir>/dot_config/jj/.config.toml`. The target starts with `.`, so chezmoi ignores it as source
-state — the file in `$HOME` *is* the file in the repo. Same pattern for zellij and the Windows
+state — the file in `$HOME` _is_ the file in the repo. Same pattern for zellij and the Windows
 Terminal / jj / zellij AppData entries. **Edit the dot-prefixed file, not the `symlink_*.tmpl`.**
 
 The same trick works for whole directories: `dot_config/symlink_nvim.tmpl` makes `~/.config/nvim`
@@ -131,7 +131,7 @@ they fetch secrets with `bws` when they run (`run_after_gh_auth.nu`, the mise-in
 `read-source-state` hook (`.install-pw-manager.sh` / `.ps1`) installs the `bws` CLI first.
 
 **Never print a rendered `.chezmoi.yaml.tmpl`, or any template that calls `bitwardenSecrets`**: the output
-holds the secret. A dummy `BWS_ACCESS_TOKEN=… ` does not help: chezmoi sets the existing config's
+holds the secret. A dummy `BWS_ACCESS_TOKEN=…` does not help: chezmoi sets the existing config's
 `scriptEnv` over the shell's variables, so `env "BWS_ACCESS_TOKEN"` still returns the real token.
 For the same reason a new token can't come from the env: `chezmoi init --prompt` asks for it again.
 

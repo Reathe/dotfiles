@@ -50,10 +50,25 @@
     {
       # `nix fmt` formats every tracked .nix file; `nix flake check` lints .nix (and evaluates the hosts)
       formatter.${system} = pkgs.nixfmt-tree;
-      checks.${system}.statix = pkgs.runCommand "statix" { } ''
-        ${pkgs.statix}/bin/statix check --config ${./.nix} ${./.nix}
-        touch $out
-      '';
+      checks.${system} = {
+        statix = pkgs.runCommand "statix" { } ''
+          ${pkgs.statix}/bin/statix check --config ${./.nix} ${./.nix}
+          touch $out
+        '';
+        # A .nix file without its hash line in the rebuild script doesn't make `chezmoi apply` rebuild when edited
+        rebuild-script = pkgs.runCommand "rebuild-script" { } ''
+          cd ${./.}
+          missing=
+          for f in $(find .nix -type f -name '*.nix'); do
+            grep -qF "include \"$f\"" run_onchange_before_linux1_install-packages.sh.tmpl || {
+              echo "no hash line in run_onchange_before_linux1_install-packages.sh.tmpl for $f"
+              missing=1
+            }
+          done
+          [ -z "$missing" ]
+          touch $out
+        '';
+      };
 
       nixosConfigurations = {
         nixos = mkHost [
