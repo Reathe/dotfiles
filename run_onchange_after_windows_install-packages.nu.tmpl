@@ -1,4 +1,6 @@
 {{ if eq .chezmoi.os "windows" -}}
+# Reruns only when this script or the mise lock changes: a kanata upgrade moves the install dir the startup link points into.
+# mise lock hash: {{ include "dot_config/mise/.mise.lock" | sha256sum }}
 use std/log
 # mise may have been installed during this apply
 use ~/.config/nushell/custom-commands.nu refreshpath
