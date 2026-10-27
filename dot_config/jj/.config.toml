@@ -30,3 +30,10 @@ merge-args = [
 ]
 program = "nvim"
 merge-tool-edits-conflict-markers = true # See below for an explanation
+
+# Inside nvim (lazyjui), the colorscheme remaps terminal red/green to purple/blue: pin diffs to real ones
+[[--scope]]
+--when.environments = ["NVIM"]
+[--scope.colors]
+"diff removed" = { fg = "#f7768e" }
+"diff added" = { fg = "#9ece6a" }
