@@ -39,7 +39,6 @@
         cargo
         statix
         nixfmt
-        topiary
         jujutsu
         fzf
         stylua
@@ -83,6 +82,7 @@
         neovim
         nushell
         carapace # unstable to match nushell: 26.05's carapace emits a completer nushell deprecated
+        nufmt # unstable: 26.05 has a March snapshot that drops comments and is not idempotent
         lazygit
         zellij
         opencode

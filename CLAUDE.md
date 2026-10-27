@@ -25,7 +25,7 @@ Formatting (every hand-written file should be formatted; skip generated ones):
 
 ```bash
 stylua dot_config/.nvim                                                 # uses dot_config/.nvim/stylua.toml
-topiary format dot_config/nushell/*.nu dot_config/topiary/queries/nu.scm
+nufmt --config dot_config/nufmt/nufmt.nuon dot_config/nushell/*.nu
 nix fmt && nix flake check                                              # nix files: nixfmt, then statix (.nix/statix.toml) + host eval
 ```
 

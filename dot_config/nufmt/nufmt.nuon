@@ -1,0 +1,7 @@
+# nufmt only finds this file from the current directory upward, so callers pass it with --config.
+{
+  # nufmt defaults to 4; the repo's nushell uses 2, like its Lua (stylua.toml).
+  indent: 2
+  # The default 80 would rewrap lines the repo writes up to 120 wide (stylua's column_width).
+  line_length: 120
+}

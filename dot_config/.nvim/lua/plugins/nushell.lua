@@ -5,12 +5,12 @@ return {
     event = "VeryLazy",
     opts = {
       formatters_by_ft = {
-        nu = { "topiary_nu" },
+        nu = { "nufmt" },
       },
       formatters = {
-        topiary_nu = {
-          command = "topiary",
-          args = { "format", "--language", "nu" },
+        nufmt = {
+          -- nufmt looks for nufmt.nuon from nvim's cwd upward, which can be anywhere
+          prepend_args = { "--config", vim.fn.expand("~/.config/nufmt/nufmt.nuon") },
         },
       },
     },

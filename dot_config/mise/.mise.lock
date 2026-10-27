@@ -161,20 +161,20 @@ checksum = "sha256:13947ed78cfa3284bfef854e3c542c74ab366236b72fd9f7e039f8638deea
 url = "https://github.com/jtroo/kanata/releases/download/v1.12.0/windows-binaries-x64.zip"
 url_api = "https://api.github.com/repos/jtroo/kanata/releases/assets/466928348"
 
-[[tools."github:tweag/topiary"]]
-version = "0.7.3"
-backend = "github:tweag/topiary"
+[[tools."github:nushell/nufmt"]]
+version = "0.1.6"
+backend = "github:nushell/nufmt"
 specifiers = ["latest"]
 
-[tools."github:tweag/topiary"."platforms.linux-x64"]
-checksum = "sha256:480ec4cf8540787c9cddb804a50d34345b033cd30baf00068b4f36f8e9d1ff26"
-url = "https://github.com/topiary/topiary/releases/download/v0.7.3/topiary-cli-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/topiary/topiary/releases/assets/334665197"
+[tools."github:nushell/nufmt"."platforms.linux-x64"]
+checksum = "sha256:c572171305370f766917aa03795032d52202cd11ebc82e0a3324bbe23892f64e"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848998"
 
-[tools."github:tweag/topiary"."platforms.windows-x64"]
-checksum = "sha256:1580da0aca0a3b6a71d28fef97ff2d5b012186f54c396cb9105a537c7f6d0eb9"
-url = "https://github.com/topiary/topiary/releases/download/v0.7.3/topiary-cli-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/topiary/topiary/releases/assets/334665196"
+[tools."github:nushell/nufmt"."platforms.windows-x64"]
+checksum = "sha256:731fefb41099dbdab4401c998b153ecce5b863c67b2b4b2dd87751ce8de4f77f"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848977"
 
 [[tools.go]]
 version = "1.27.1"
