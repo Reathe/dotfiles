@@ -6,13 +6,17 @@
 
 def main [] {
   let cache = $nu.cache-dir | path join nh-search-index
-  let cached = if ($cache | path exists) { open --raw $cache | str trim }
+  let cached = if ($cache | path exists) {
+    open --raw $cache | str trim
+  }
   if $cached != null and ((date now) - (ls $cache | get 0.modified) < 1day) { return $cached }
   let fresh = try {
     let js = http get --max-time 5sec https://search.nixos.org/packages
-    | parse --regex 'src="(?<s>/static/js/index\.[^"]+\.js)"' | get 0.s
+    | parse --regex 'src="(?<s>/static/js/index\.[^"]+\.js)"'
+    | get 0.s
     http get --max-time 5sec $"https://search.nixos.org($js)"
-    | parse --regex 'elasticsearchMappingSchemaVersion:parseInt\("(?<v>\d+)"\)' | get 0.v
+    | parse --regex 'elasticsearchMappingSchemaVersion:parseInt\("(?<v>\d+)"\)'
+    | get 0.v
   } catch { null }
   mkdir $nu.cache-dir
   if $fresh == null {
