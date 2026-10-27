@@ -6,10 +6,17 @@ source ($nu.default-config-dir | path join 'add_to_path.nu')
 
 $env.EDITOR = "nvim"
 $env.GIT_SSH = (which ssh | get path | get -o 0)
-# nh bundles a search.nixos.org index version that goes stale; use the one the site uses (cached daily)
+# nh bundles a search.nixos.org index version that goes stale; use the one the site uses. Only the cached value is
+# read here; a background job refreshes it, so a slow network never delays a shell or terminal.
 if (which nh | is-not-empty) {
-  let idx = nu ($nu.default-config-dir | path join nh-search-index.nu)
+  let cache = $nu.cache-dir | path join nh-search-index
+  let idx = if ($cache | path exists) {
+    open --raw $cache | str trim
+  } else {
+    ""
+  }
   if $idx != "" { $env.NH_SEARCH_BACKEND_VERSION = $idx }
+  job spawn { nu ($nu.default-config-dir | path join nh-search-index.nu) | ignore }
 }
 
 # Carapace autocompletion
