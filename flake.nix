@@ -39,12 +39,7 @@
           specialArgs = {
             inherit inputs unstable;
           };
-          modules = [
-            {
-              nixpkgs.hostPlatform = "x86_64-linux";
-            }
-          ]
-          ++ modules;
+          inherit modules;
         };
     in
     {
