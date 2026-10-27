@@ -12,6 +12,7 @@
 # nix files hash: {{ include ".nix/modules/wine-menu-cleanup.nu" | sha256sum }}
 # nix files hash: {{ include ".nix/hosts/desktop/default.nix" | sha256sum }}
 # nix files hash: {{ include ".nix/hosts/desktop/hardware-configuration.nix" | sha256sum }}
+# nix files hash: {{ include ".nix/hosts/desktop/waydroid-tray.py" | sha256sum }}
 # nh shows a package diff; plain nixos-rebuild on a fresh install that has no nh yet.
 # A plain path is read as git+file, by root too: only tracked files are copied to the store, not .jj or worktrees.
 if command -v nh >/dev/null; then

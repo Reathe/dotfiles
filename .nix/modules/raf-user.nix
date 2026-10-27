@@ -59,6 +59,7 @@
         pulseaudio # pactl only (pipewire-pulse is the server): the voxtype bar widget's mic bars need it
         jellyfin-desktop
         libnotify
+        wl-clipboard # also lets waydroid share the clipboard with the desktop
         vinegar # Roblox Studio under Wine; the player is Sober (services.flatpak below)
         # Windows apps: installers' Start Menu shortcuts become launcher entries, .exe files open with wine.
         # Not staging: its winemenubuilder skipped them in testing ("no XDG-compliant desktop environment
