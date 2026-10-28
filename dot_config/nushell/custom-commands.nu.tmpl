@@ -19,6 +19,17 @@ export def --env refreshpath [] {
   $env.PATH = ($machine_path | append $user_path | append $env.PATH | uniq -i)
 }
 
+# yazi, then cd to the folder it was in on quit
+export def --env y [...args] {
+  let tmp = mktemp -t "yazi-cwd.XXXXXX"
+  ^yazi ...$args --cwd-file $tmp
+  let cwd = open $tmp
+  if $cwd != "" and $cwd != $env.PWD {
+    cd $cwd
+  }
+  rm -fp $tmp
+}
+
 {{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.name "NixOS") }}
 # nix shell with packages from nixos-unstable, unfree allowed; --insecure also allows ones marked insecure
 export def nsh [...packages: string, --insecure (-i)] {
