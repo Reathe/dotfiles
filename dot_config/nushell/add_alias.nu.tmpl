@@ -17,6 +17,8 @@ alias cma = chezmoi apply --init
 alias sudopath = sudo --preserve-env=PATH env
 {{- if eq .chezmoi.osRelease.name "NixOS" }}
 alias nrs = nh os switch
+alias reboot-windows = systemctl reboot --boot-loader-entry=revios.conf
+alias reboot-omarchy = systemctl reboot --boot-loader-entry=omarchy.conf
 {{- else }}
 # mise's kanata zip has no plain `kanata`; on NixOS kanata is the system service's
 alias kanata = kanata_linux_x64
