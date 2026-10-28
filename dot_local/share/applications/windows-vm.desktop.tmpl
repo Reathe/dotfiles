@@ -1,11 +1,18 @@
 [Desktop Entry]
 Name=Windows
 Comment=Start Windows VM via Docker and connect with RDP
+{{- if stat "/usr/share/omarchy" }}
 # The VM container sets the setgid bit on ~/Windows while it runs, and
 # omarchy-windows-vm then refuses to start again: its `chmod 0700` keeps setgid
 # on a directory, so its exact-700 check fails. Clear the bit first.
 Exec=uwsm app -- sh -c "chmod g-s ~/Windows; exec omarchy-windows-vm launch"
 Icon=windows
+{{- else }}
+# The same VM as on Omarchy, from Omarchy's home mounted at /mnt/omarchy
+Exec=nu {{ .chezmoi.sourceDir }}/.tests/windows.nu open
+# Papirus's Windows logo (the tray icon uses it too); no theme here has "windows"
+Icon=distributor-logo-windows
+{{- end }}
 Terminal=false
 Type=Application
 Categories=System;Virtualization;

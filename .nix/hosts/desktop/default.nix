@@ -11,6 +11,7 @@ in
     ../../modules/common.nix
     ../../modules/raf-user.nix
     ./hardware-configuration.nix
+    ./windows-vm.nix
     inputs.spicetify-nix.nixosModules.default
   ];
 

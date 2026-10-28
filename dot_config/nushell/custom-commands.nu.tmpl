@@ -66,16 +66,17 @@ export def --env mkproj [lang: string@mkproj-langs, name?: string] {
 }
 {{- end }}
 
-{{- if stat "/usr/share/omarchy" }}
+{{- if or (stat "/usr/share/omarchy") (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.name "NixOS")) }}
 
-# Snapshots of the Omarchy Windows VM, which lives in ~/.windows on btrfs.
+# Snapshots of the Omarchy Windows VM, which lives in ~/.windows on btrfs; NixOS
+# runs the same VM from Omarchy's home, mounted at /mnt/omarchy.
 # A snapshot is a reflink copy: instant, and it shares extents with the live VM
 # until they diverge. btrfs only clones between files with the same No_COW (+C)
 # flag: data.img has it, the small firmware files do not, and the flag can only
 # be set on an empty file -- so pre-create the snapshot's data.img with it.
 
 def winvm-dir [name?: string] {
-  $nu.home-dir | path join (if $name == null { ".windows" } else { $".windows-($name)" })
+  {{ if stat "/usr/share/omarchy" }}$nu.home-dir{{ else }}"/mnt/omarchy/raf"{{ end }} | path join (if $name == null { ".windows" } else { $".windows-($name)" })
 }
 
 # Copying the disk while QEMU writes to it would give a corrupt image. The
@@ -83,7 +84,7 @@ def winvm-dir [name?: string] {
 # for a qemu process instead would also match unrelated VMs.
 def winvm-assert-stopped [] {
   if (^ss -Hltn "sport = :8006" | str trim | is-not-empty) {
-    error make {msg: "Windows VM is running, stop it first: omarchy windows vm stop"}
+    error make {msg: "Windows VM is running, stop it first: nu {{ .chezmoi.sourceDir }}/.tests/windows.nu stop"}
   }
 }
 

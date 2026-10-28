@@ -46,3 +46,9 @@ window-rule {
     match app-id="^com.anthropic.Claude$"
     open-on-workspace "code"
 }
+
+// @id=wr_1793224005659626851 @name=com.freerdp.client.sdl3
+window-rule {
+    match app-id="^com.freerdp.client.sdl3$"
+    open-on-workspace "code"
+}

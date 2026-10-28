@@ -313,6 +313,12 @@ window-rule {
     default-column-width { fixed 1000; }
     default-window-height { fixed 700; }
 }
+// the Windows VM's RDP window (.tests/windows.nu open): tiled at full size; Windows follows its size
+window-rule {
+    match app-id=r#"^com\.freerdp\.client\.sdl3$"#
+    open-floating false
+    open-maximized true
+}
 // Named workspaces always exist, first on their output in this order: Mod+1..4. Reordering them on the
 // bar lasts until logout; reorder these lines to keep it. Which apps open on each is set in DMS
 // (Mod+Shift+W, Workspace field), saved to dms/.windowrules.kdl in this repo.
