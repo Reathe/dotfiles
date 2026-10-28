@@ -1,0 +1,48 @@
+// DMS Window Rules - Managed by DankMaterialShell
+// Do not edit manually - changes may be overwritten
+
+// @id=dms-floating-windows @name=DMS Floating Windows
+window-rule {
+    match app-id="^com.danklinux.dms$"
+    open-floating true
+}
+
+// @id=workspace-chat @name=Chat apps
+window-rule {
+    match app-id="^(?i)vesktop$"
+    match app-id="^(org\\.telegram\\.desktop|TelegramDesktop)$"
+    match app-id="^chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default$" title="^WhatsApp Web$"
+    open-on-workspace "chat"
+}
+
+// @id=workspace-games @name=Steam
+window-rule {
+    match app-id="^steam$"
+    exclude title="^notificationtoasts_"
+    open-on-workspace "games"
+}
+
+// @id=workspace-media @name=Media apps
+window-rule {
+    match app-id="^(?i)spotify$"
+    match app-id="^org\\.jellyfin\\.JellyfinDesktop$"
+    open-on-workspace "media"
+}
+
+// @id=workspace-code @name=Coding apps
+window-rule {
+    match app-id="^com\\.anthropic\\.Claude$"
+    open-on-workspace "code"
+}
+
+// @id=wr_1793157438490423325 @name=com.mitchellh.ghostty
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    open-on-workspace "code"
+}
+
+// @id=wr_1793157535773620757 @name=com.anthropic.Claude
+window-rule {
+    match app-id="^com.anthropic.Claude$"
+    open-on-workspace "code"
+}

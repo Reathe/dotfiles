@@ -313,6 +313,14 @@ window-rule {
     default-column-width { fixed 1000; }
     default-window-height { fixed 700; }
 }
+// Named workspaces always exist, first on their output in this order: Mod+1..4. Reordering them on the
+// bar lasts until logout; reorder these lines to keep it. Which apps open on each is set in DMS
+// (Mod+Shift+W, Workspace field), saved to dms/.windowrules.kdl in this repo.
+// The DMS bar shows each one as an icon (workspaceNameIcons in DankMaterialShell/.settings.json).
+workspace "code"
+workspace "chat"
+workspace "media"
+workspace "games"
 window-rule {
     match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"

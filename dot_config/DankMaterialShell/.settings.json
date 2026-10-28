@@ -76,6 +76,24 @@
   "showWorkspaceIndex": true,
   "workspaceFollowFocus": true,
   "workspaceFocusedBorderColor": "secondary",
+  "workspaceNameIcons": {
+    "chat": {
+      "type": "icon",
+      "value": "forum"
+    },
+    "games": {
+      "type": "icon",
+      "value": "sports_esports"
+    },
+    "media": {
+      "type": "icon",
+      "value": "headphones"
+    },
+    "code": {
+      "type": "icon",
+      "value": "code"
+    }
+  },
   "appLauncherGridColumns": 5,
   "spotlightSectionViewModes": {
     "apps": "list"
