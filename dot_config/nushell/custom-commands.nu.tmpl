@@ -29,6 +29,30 @@ export def nsh [...packages: string, --insecure (-i)] {
 }
 
 export alias nshi = nsh --insecure
+
+# The language's own init per template in flake.nix; --vcs none: a flake in a git repo only sees tracked files
+const MKPROJ_INIT = {
+  python: [uv init --vcs none]
+  node: [npm init -y]
+  rust: [cargo init --vcs none]
+}
+
+def mkproj-langs [] { $MKPROJ_INIT | columns }
+
+# New project (in ./<name>, or here without one) whose tools direnv loads on cd: `mkproj python myapp`
+export def --env mkproj [lang: string@mkproj-langs, name?: string] {
+  let init = $MKPROJ_INIT | get -o $lang
+  if $init == null {
+    error make {msg: $"no template ($lang); one of: ($MKPROJ_INIT | columns | str join ', ')"}
+  }
+  if $name != null {
+    mkdir $name
+    cd $name
+  }
+  ^nix flake init -t $"{{ .chezmoi.sourceDir }}#($lang)"
+  ^nix develop -c ...$init
+  ^direnv allow
+}
 {{- end }}
 
 {{- if stat "/usr/share/omarchy" }}

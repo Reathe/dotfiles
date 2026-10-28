@@ -94,6 +94,11 @@ the startup link targets `mise which <kanataExe>`.
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
 `raf-user.nix`; system-level settings in `common.nix` or the host file.
 
+`.flake-templates/<lang>/` (python, node, rust) are the flake's `templates`: a dev shell on nixos-unstable plus
+`.envrc` (`use flake`). The nushell command `mkproj <lang> [name]` (NixOS only) copies one, runs the language's own
+init (`MKPROJ_INIT` in `custom-commands.nu.tmpl`, with `--vcs none`) and `direnv allow`s it. A new template needs
+both a `templates` entry and an `MKPROJ_INIT` line.
+
 ### Platform gating
 
 Platform differences are expressed in three places — check all three when adding a config:

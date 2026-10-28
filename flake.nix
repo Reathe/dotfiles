@@ -65,6 +65,22 @@
         '';
       };
 
+      # Project dev shells that direnv loads on cd; `mkproj <lang> [name]` (custom-commands.nu) starts a project
+      templates = {
+        python = {
+          path = ./.flake-templates/python;
+          description = "Python with uv";
+        };
+        node = {
+          path = ./.flake-templates/node;
+          description = "Node.js with TypeScript";
+        };
+        rust = {
+          path = ./.flake-templates/rust;
+          description = "Rust with rust-analyzer, clippy and rustfmt";
+        };
+      };
+
       nixosConfigurations = {
         nixos = mkHost [
           inputs.claude-desktop.nixosModules.default
