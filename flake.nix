@@ -15,6 +15,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -85,6 +89,7 @@
         nixos = mkHost [
           inputs.claude-desktop.nixosModules.default
           inputs.nix-flatpak.nixosModules.nix-flatpak
+          inputs.nix-index-database.nixosModules.nix-index
           ./.nix/hosts/desktop
         ];
       };

@@ -45,6 +45,13 @@ $env.config.hooks.pre_prompt ++= [{ ||
   direnv export json | from json | default {} | load-env
   if ($env.PATH | describe) == "string" { $env.PATH = $env.PATH | split row (char esep) }
 }]
+# An unknown command names the packages that have it (nix-index-database); `, <cmd>` runs it
+$env.config.hooks.command_not_found = {|cmd|
+  let attrs = ^nix-locate --minimal --no-group --type x --type s --whole-name --at-root $"/bin/($cmd)" | lines | str replace -r '\.out$' ''
+  if ($attrs | is-not-empty) {
+    $"($cmd) is in nixpkgs: ($attrs | str join ', '); run it with `, ($cmd)`, or `nsh <package>`"
+  }
+}
 {{- else }}
 # mise: the project's mise.toml / .tool-versions (after $env.config, which would drop its hooks)
 use ($nu.cache-dir | path join mise.nu)
