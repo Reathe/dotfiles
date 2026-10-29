@@ -9,6 +9,7 @@
   imports = [
     ./dms.nix
     ./kanata.nix
+    ./roblox.nix
     ./spicetify.nix
     ./voxtype.nix
     ./wine.nix
@@ -68,7 +69,6 @@
         jellyfin-desktop
         libnotify
         wl-clipboard # also lets waydroid share the clipboard with the desktop
-        vinegar # Roblox Studio under Wine (wine.nix); the player is Sober (services.flatpak below)
         btop-cuda
         nvtopPackages.nvidia
       ])
@@ -128,10 +128,9 @@
       # use tailscale login
     };
     gnome.gnome-keyring.enable = true; # secret service
-    # nix-flatpak (flake.nix) installs these from Flathub at activation
+    # nix-flatpak (flake.nix) installs services.flatpak.packages from Flathub at activation (Sober: roblox.nix)
     flatpak = {
       enable = true;
-      packages = [ "org.vinegarhq.Sober" ]; # Roblox player: ships only as a Flatpak
       update.auto.enable = true; # weekly
     };
     ollama = {

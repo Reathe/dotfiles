@@ -94,7 +94,7 @@ the startup link targets `mise which <kanataExe>`.
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
 `raf-user.nix`; system-level settings in `common.nix` or the host file. A program whose setup outgrows a
 few lines (a service, an override, a helper script) gets its own module file, as `windows-vm.nix` does:
-`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, spicetify, voxtype, wine), or for one machine's hardware
+`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, roblox, spicetify, voxtype, wine), or for one machine's hardware
 `.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (sunshine, waydroid, windows-vm).
 
 `.flake-templates/<lang>/` (python, node, rust) are the flake's `templates`: a dev shell on nixos-unstable plus
