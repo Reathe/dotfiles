@@ -53,3 +53,24 @@ key = "e"
 action = "open_in_nvim"
 scope = "diff"
 key = "e"
+
+# The git menu's push: where a `jj push` alias exists (the dotfiles: it formats the commits not pushed yet and
+# refuses to push what it can't format), that instead of jjui's plain `jj git push`; elsewhere a plain `jj git push`
+[[actions]]
+name = "push_via_alias"
+lua = '''
+local _, no_alias = jj({ "config", "get", "aliases.push" })
+jjui.git.close()
+local _, err = jj(no_alias and { "git", "push" } or { "push" })
+if err then
+  flash({ text = err, error = true, sticky = true })
+else
+  flash("pushed")
+end
+revisions.refresh()
+'''
+
+[[bindings]]
+action = "push_via_alias"
+scope = "git"
+key = "p"

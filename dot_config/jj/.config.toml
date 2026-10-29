@@ -37,3 +37,14 @@ merge-tool-edits-conflict-markers = true # See below for an explanation
 [--scope.colors]
 "diff removed" = { fg = "#f7768e" }
 "diff added" = { fg = "#9ece6a" }
+
+# `jj fix -s @` formats the dotfiles' changed files with their one formatter, .fmt.nu, which skips (and says how
+# to install) any formatter that's missing. jj itself has no hooks, so `jj push` formats the commits not pushed yet
+# and refuses to push what it couldn't format; CI (.github/workflows/format.yml) checks every push anyway
+[[--scope]]
+--when.repositories = ["~/.local/share/chezmoi"]
+[--scope.fix.tools.fmt]
+command = ["nu", "--stdin", "$root/.fmt.nu", "--path", "$path"]
+patterns = ["all()"]
+[--scope.aliases]
+push = ["util", "exec", "--", "nu", "~/.local/share/chezmoi/.fmt.nu", "push"]

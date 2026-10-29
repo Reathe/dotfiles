@@ -1,0 +1,16 @@
+# The dotfiles' one formatter (.fmt.nu) checks every push, whichever machine made it: an unformatted file, or a
+# formatter missing here, fails the run and is named in its log. Fix: install what it names and run `nu .fmt.nu`.
+# Formatters come from the flake's nixpkgs (nufmt from unstable, as on NixOS)
+name: format
+on: push
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: >-
+          nix shell --inputs-from .
+          nixpkgs#nushell nixpkgs#nixfmt nixpkgs#stylua nixpkgs#taplo nixpkgs#shfmt
+          nixpkgs#prettier nixpkgs#markdownlint-cli2 nixpkgs#ruff nixpkgs#rustfmt nixpkgs-unstable#nufmt
+          -c nu .fmt.nu --check

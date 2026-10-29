@@ -21,13 +21,25 @@ chezmoi execute-template --file path/to/x.tmpl  # render one template to stdout,
 nh os switch                                   # alias `nrs`; same as sudo nixos-rebuild switch --flake <sourceDir>#nixos, plus a package diff
 ```
 
-Formatting (every hand-written file should be formatted; skip generated ones):
+Formatting has one runner on every OS, `.fmt.nu` (it only needs nu): its `FORMATTERS` table says which formatter
+takes which files, minus templates and files apps write themselves. The formatters aren't installed for you: a
+missing one is skipped and named with how to install it. Each entry copies what nvim (LazyVim + conform) runs on save,
+with the same options, so a save and a push agree: a formatter change in `dot_config/.nvim` (or a LazyVim extra
+added) needs the same change in `.fmt.nu`, and the reverse.
 
 ```bash
-stylua dot_config/.nvim                                                 # uses dot_config/.nvim/stylua.toml
-nufmt --config dot_config/nufmt/nufmt.nuon dot_config/nushell/*.nu
-nix fmt && nix flake check                                              # nix files: nixfmt, then statix (.nix/statix.toml) + host eval
+jj push                     # push with this, not `jj git push`: formats the unpushed commits first (see below)
+nu .fmt.nu                  # format every tracked file
+nu .fmt.nu --check          # change nothing; fail on an unformatted file or a missing formatter
+jj fix -s @                 # format @'s changed files through .fmt.nu (bare `jj fix` rewrites every mutable commit)
 ```
+
+jj runs no hooks (and git's never fire under jj), so formatting happens at the push: `jj push` (an alias in
+`dot_config/jj/.config.toml`, running `.fmt.nu push`) formats every commit not pushed yet, in place, since they're
+still mutable, then refuses to push while a file they change is unformatted or needs a formatter that isn't
+installed. jjui's git menu `p` runs `jj push` too (`dot_config/jjui/config.toml`, a plain `jj git push` where the
+alias doesn't exist); its other push entries don't. `.github/workflows/format.yml` runs `nu .fmt.nu --check` on
+every push anyway, for those and a plain `jj git push`.
 
 "Testing" a change mostly means `chezmoi diff` / `chezmoi execute-template`, and for NixOS changes a
 `nixos-rebuild switch` (or `build`) that succeeds. A few pieces have tests, each printing `ok` or failing:

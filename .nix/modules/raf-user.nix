@@ -52,6 +52,13 @@
         jujutsu
         fzf
         stylua
+        # with nixfmt, stylua and nufmt: the formatters .fmt.nu runs (jj push refuses without them)
+        taplo
+        shfmt
+        prettier
+        markdownlint-cli2
+        ruff
+        rustfmt
         nix-search-tv
         television
         vesktop
