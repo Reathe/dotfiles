@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 # vim: ft=nu:
-# Checks `nixpkg.nu apply` (the code that edits raf-user.nix), `update` and `edit` on a copy of the repo's raf-user.nix,
+# Checks `nixpkg.nu apply` (the code that edits raf-user.nix), `update` and `edit` on a copy of the repo's .nix modules,
 # flake.nix and flake.lock, with a fake sudo standing in for the rebuild, a fake nix for the lock update and build, and
 # a fake nvim. Run it after touching apply, update, edit, bounds, installed or rebuild:
 #   nu test-apply.nu    prints "ok", or stops at the first wrong case
@@ -9,7 +9,7 @@ let script = $env.FILE_PWD | path expand | path join nixpkg.nu
 let repo = $script | path dirname --num-levels 5
 let tmp = mktemp -d
 mkdir ($tmp | path join src/.nix/modules) ($tmp | path join bin)
-cp ($repo | path join .nix/modules/raf-user.nix) ($tmp | path join src/.nix/modules/)
+cp ...(glob ($repo | path join .nix/modules/*.nix)) ($tmp | path join src/.nix/modules/)
 cp ($repo | path join flake.nix) ($repo | path join flake.lock) ($tmp | path join src/)
 # the fake sudo exits FAKE_RC; with FAKE_EDIT it also appends to that file mid-"rebuild", like an nvim save would;
 # FAKE_LOG records its calls
@@ -141,10 +141,11 @@ rm $log
 let r = update $tmp $script {FAKE_LOG: $log, FAKE_BUILD_RC: "1"} y
 check ($r.exit_code == 1 and (open --raw $lock) == $lock_before and not ($log | path exists)) "a failed build restores flake.lock"
 
-# edit opens raf-user.nix on a listed package's line, or on the line of a module that turns one on (programs.steam)
+# edit opens raf-user.nix on a listed package's line, or on the line of a module that turns one on (programs.steam,
+# in steam.nix)
 $original | save --force $file
-let line_of = {|text| (
-  $original
+let line_of = {|f, text| (
+  open --raw $f
   | lines
   | enumerate
   | where {|l| $l.item | str trim | str starts-with $text }
@@ -156,9 +157,10 @@ let edit = {|attr|
 }
 
 let r = do $edit $stable.0
-check (($r.stdout | str trim) == $"+(do $line_of $stable.0) +normal! zz ($file)") $"edit ($stable.0) opens its line: ($r.stdout)"
+check (($r.stdout | str trim) == $"+(do $line_of $file $stable.0) +normal! zz ($file)") $"edit ($stable.0) opens its line: ($r.stdout)"
+let steam_nix = $tmp | path join src/.nix/modules/steam.nix
 let r = do $edit steam
-check (($r.stdout | str trim) == $"+(do $line_of 'steam = {') +normal! zz ($file)") $"edit steam opens programs.steam: ($r.stdout)"
+check (($r.stdout | str trim) == $"+(do $line_of $steam_nix 'steam = {') +normal! zz ($steam_nix)") $"edit steam opens programs.steam: ($r.stdout)"
 let r = do $edit no-such-package
 check ($r.exit_code != 0) "edit refuses a package named nowhere"
 

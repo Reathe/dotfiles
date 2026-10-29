@@ -94,7 +94,7 @@ the startup link targets `mise which <kanataExe>`.
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
 `raf-user.nix`; system-level settings in `common.nix` or the host file. A program whose setup outgrows a
 few lines (a service, an override, a helper script) gets its own module file, as `windows-vm.nix` does:
-`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, niri, roblox, spicetify, voxtype, wine), or for one
+`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, niri, roblox, spicetify, steam, voxtype, wine), or for one
 machine's hardware `.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (boot, nvidia, ollama, sunshine,
 waydroid, windows-vm). Such a module also sets whatever it relies on (roblox.nix enables flatpak, voxtype.nix adds the
 `input` group), even when another file sets it too: the definitions merge, and removing that other line must not break

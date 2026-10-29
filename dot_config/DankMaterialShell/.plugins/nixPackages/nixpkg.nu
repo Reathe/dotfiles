@@ -357,14 +357,15 @@ def "main edit" [attr: string] {
   nvim $"+($at.line)" "+normal! zz" $at.file
 }
 
-# {file, line} of the first line in the flake's .nix files that names `attr` as a whole word, comment lines skipped:
+# {file, line} of the first line in the flake's .nix files that names `attr` as a whole word, comment lines and import
+# paths (./steam.nix) skipped:
 # where a module turns on a package it installs (programs.firefox.enable, steam = { … }), or null.
 # shortcut: a package the module pulls in under another name (steam-run, from programs.steam) is not found.
 def defined-at [attr: string] {
   let word = '(^|[^A-Za-z0-9_-])' + ($attr | str replace --all '.' '\.') + '([^A-Za-z0-9_-]|$)'
   glob (src | path join ".nix/**/*.nix") | sort | each {|f|
     open --raw $f | lines | enumerate
-    | where {|l| not ($l.item | str trim | str starts-with "#") and $l.item =~ $word }
+    | where {|l| not ($l.item | str trim | str starts-with "#") and $l.item !~ '^\s*\.\.?/' and $l.item =~ $word }
     | each {|l| { file: $f line: ($l.index + 1) } }
   } | flatten | get -o 0
 }

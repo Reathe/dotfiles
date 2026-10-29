@@ -12,6 +12,7 @@
     ./niri.nix
     ./roblox.nix
     ./spicetify.nix
+    ./steam.nix
     ./voxtype.nix
     ./wine.nix
   ];
@@ -22,7 +23,6 @@
     description = "raf";
     extraGroups = [
       "wheel"
-      "gamemode" # gamemode's polkit rule lets this group change the CPU governor without a password
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINoK0Yz0b6ktXjUpbt9gtMwFI5jDHNrXfhUWzKekBvar bachourian@gmail.com"
@@ -110,13 +110,6 @@
     # `, ffprobe` runs a command from whichever package has it; nix-locate (prebuilt weekly index) also
     # backs nushell's command-not-found hook in config.nu
     nix-index-database.comma.enable = true;
-    steam = {
-      enable = true;
-      remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-      dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-      localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-    };
-    gamemode.enable = true; # per game in Steam: launch options `gamemoderun %command%`
   };
 
   services = {
@@ -140,7 +133,6 @@
         uv
         papirus-icon-theme
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-        kdePackages.qtsvg
       ])
       ++ (with unstable; [ ]);
 
