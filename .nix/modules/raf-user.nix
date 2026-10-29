@@ -69,6 +69,8 @@
         libnotify
         wl-clipboard # also lets waydroid share the clipboard with the desktop
         vinegar # Roblox Studio under Wine (wine.nix); the player is Sober (services.flatpak below)
+        btop-cuda
+        nvtopPackages.nvidia
       ])
       ++ (with unstable; [
         # nixos-unstable. Move a package here to get the unstable version instead of 26.05.
