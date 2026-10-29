@@ -1,6 +1,8 @@
 # Sunshine game-stream host for Moonlight clients; web UI at https://localhost:47990.
 { pkgs, ... }:
 {
+  imports = [ ./nvidia.nix ]; # NVENC capture and encoding run on the NVIDIA card
+
   services.sunshine = {
     enable = true;
     autoStart = true;

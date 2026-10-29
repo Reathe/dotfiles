@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./niri.nix ]; # the greeter runs on niri and logs into its session
+
   programs.dms-shell = {
     enable = true;
     # Two `dms open` picker bugs left .exe files with no app to pick:

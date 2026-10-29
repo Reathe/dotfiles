@@ -94,10 +94,12 @@ the startup link targets `mise which <kanataExe>`.
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
 `raf-user.nix`; system-level settings in `common.nix` or the host file. A program whose setup outgrows a
 few lines (a service, an override, a helper script) gets its own module file, as `windows-vm.nix` does:
-`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, roblox, spicetify, voxtype, wine), or for one machine's hardware
-`.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (sunshine, waydroid, windows-vm). Such a module
-also sets whatever it relies on (roblox.nix enables flatpak, voxtype.nix adds the `input` group), even when another
-file sets it too: the definitions merge, and removing that other line must not break the program silently.
+`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, kanata, niri, roblox, spicetify, voxtype, wine), or for one
+machine's hardware `.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (boot, nvidia, ollama, sunshine,
+waydroid, windows-vm). Such a module also sets whatever it relies on (roblox.nix enables flatpak, voxtype.nix adds the
+`input` group), even when another file sets it too: the definitions merge, and removing that other line must not break
+the program silently. A module that needs another module imports it (dms.nix imports niri.nix, ollama.nix and
+sunshine.nix import nvidia.nix); a module imported by path is only included once.
 
 `.flake-templates/<lang>/` (python, node, rust) are the flake's `templates`: a dev shell on nixos-unstable plus
 `.envrc` (`use flake`). The nushell command `mkproj <lang> [name]` (NixOS only) copies one, runs the language's own

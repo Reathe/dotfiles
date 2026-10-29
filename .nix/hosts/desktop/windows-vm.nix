@@ -24,7 +24,7 @@
   # A hibernated Omarchy still has this btrfs mounted in its saved memory: writing to
   # it from here would corrupt it on resume. Its swapfile's header ends in SWAPSPACE2
   # unless a hibernation image is in it; read it where Omarchy's kernel does, at the
-  # resume_offset (in pages) of its boot entry in default.nix. A moved swapfile reads something
+  # resume_offset (in pages) of its boot entry in boot.nix. A moved swapfile reads something
   # else too, so that also refuses (fail closed); update the offset then.
   systemd.services.omarchy-not-hibernated = {
     description = "Refuse to mount Omarchy's disk while Omarchy is hibernated";

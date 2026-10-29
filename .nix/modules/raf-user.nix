@@ -9,6 +9,7 @@
   imports = [
     ./dms.nix
     ./kanata.nix
+    ./niri.nix
     ./roblox.nix
     ./spicetify.nix
     ./voxtype.nix
@@ -101,7 +102,6 @@
       enable = true;
       cowork.kvmUsers = [ "raf" ]; # /dev/kvm access for Cowork's micro-VM
     };
-    niri.enable = true;
     direnv = {
       enable = true; # per-project envs from .envrc (hooked into nushell in config.nu)
       nix-direnv.enable = true; # cached `use flake` / `use nix`
@@ -132,17 +132,12 @@
       enable = true;
       update.auto.enable = true; # weekly
     };
-    ollama = {
-      enable = true;
-      package = unstable.ollama-cuda; # not overridden, so cache.nixos-cuda.org has it (common.nix)
-    };
   };
 
   environment = {
     systemPackages =
       (with pkgs; [
         uv
-        xwayland-satellite # xwayland support
         papirus-icon-theme
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         kdePackages.qtsvg
@@ -160,12 +155,5 @@
     terminal = "ghostty";
   };
 
-  xdg.portal = {
-    enable = true;
-    #xdgOpenUsePortal = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-    ];
-  };
   security.polkit.enable = true; # polkit
 }
