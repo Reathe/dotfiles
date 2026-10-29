@@ -8,8 +8,10 @@ const PANE = 'jj-log'
 const TITLE = 'jj commits'
 const EMPTY: JjPane = { commits: [], error: '', expanded: '', openFile: '' }
 const pane = atom({ plugin: 'jj-log', key: 'pane' } as const, EMPTY)
-const LOG_TEMPLATE = 'change_id.short(8) ++ "\\t" ++ if(current_working_copy, "@", "") ++ "\\t" ++ description.first_line() ++ "\\t" ++ author.timestamp().ago() ++ "\\n"'
-const META_TEMPLATE = 'commit_id.short(8) ++ "\\t" ++ author.name() ++ "\\t" ++ author.timestamp().ago() ++ "\\n" ++ description'
+const LOG_TEMPLATE =
+  'change_id.short(8) ++ "\\t" ++ if(current_working_copy, "@", "") ++ "\\t" ++ description.first_line() ++ "\\t" ++ author.timestamp().ago() ++ "\\n"'
+const META_TEMPLATE =
+  'commit_id.short(8) ++ "\\t" ++ author.name() ++ "\\t" ++ author.timestamp().ago() ++ "\\n" ++ description'
 // /btw answers without tools, so the diff goes in the question itself.
 // shortcut: a diff past this is cut; raise it if big commits get vague explanations.
 const DIFF_CHARS = 20000
@@ -30,7 +32,9 @@ function parseLog(stdout: string): JjCommit[] {
 // jj does not know git worktrees: from one inside a jj repo it walks up to the main checkout's .jj and
 // would list (and snapshot) that checkout instead. A linked worktree's git dir differs from the common one.
 async function isGitWorktree($: EngineInterface) {
-  const r = await $.process.run(['git', 'rev-parse', '--path-format=absolute', '--git-dir', '--git-common-dir']).catch(() => undefined)
+  const r = await $.process
+    .run(['git', 'rev-parse', '--path-format=absolute', '--git-dir', '--git-common-dir'])
+    .catch(() => undefined)
   if (r?.exitCode !== 0) return false
   const [dir, common] = r.stdout.trim().split('\n')
   return dir !== common
@@ -39,28 +43,58 @@ async function isGitWorktree($: EngineInterface) {
 // true when the pane lists this checkout's commits
 async function refresh($: EngineInterface) {
   if (await isGitWorktree($)) {
-    await update($, pane, p => ({ ...p, commits: [], expanded: '', detail: undefined, error: 'This is a git worktree: jj only sees the main checkout, so its commits are not listed here.' }))
+    await update($, pane, p => ({
+      ...p,
+      commits: [],
+      expanded: '',
+      detail: undefined,
+      error: 'This is a git worktree: jj only sees the main checkout, so its commits are not listed here.',
+    }))
     return false
   }
-  const r = await jj($, ['log', '--no-graph', '-n', '30', '-T', LOG_TEMPLATE]).catch(err => ({ exitCode: 1, stdout: '', stderr: String(err) }))
+  const r = await jj($, ['log', '--no-graph', '-n', '30', '-T', LOG_TEMPLATE]).catch(err => ({
+    exitCode: 1,
+    stdout: '',
+    stderr: String(err),
+  }))
   const ok = r.exitCode === 0
-  const p = await update($, pane, p => ({ ...p, commits: ok ? parseLog(r.stdout) : [], error: ok ? '' : (r.stderr.trim().split('\n')[0] ?? 'jj failed') }))
+  const p = await update($, pane, p => ({
+    ...p,
+    commits: ok ? parseLog(r.stdout) : [],
+    error: ok ? '' : (r.stderr.trim().split('\n')[0] ?? 'jj failed'),
+  }))
   // A commit that is open shows its new diff after an edit.
   if (p.expanded !== '') await load($, p.expanded)
   return ok
 }
 
 async function load($: EngineInterface, id: string) {
-  const [meta, diff] = await Promise.all([jj($, ['log', '--no-graph', '-r', id, '-T', META_TEMPLATE]), jj($, ['diff', '--git', '-r', id])])
+  const [meta, diff] = await Promise.all([
+    jj($, ['log', '--no-graph', '-r', id, '-T', META_TEMPLATE]),
+    jj($, ['diff', '--git', '-r', id]),
+  ])
   const [head = '', ...rest] = meta.stdout.split('\n')
   const [commitId = '', author = '', age = ''] = head.split('\t')
   const error = meta.exitCode !== 0 ? meta.stderr.trim() : diff.exitCode !== 0 ? diff.stderr.trim() : ''
-  const detail = { id, commitId, author, age, description: rest.join('\n').trim(), files: parseGitDiff(diff.stdout), error }
+  const detail = {
+    id,
+    commitId,
+    author,
+    age,
+    description: rest.join('\n').trim(),
+    files: parseGitDiff(diff.stdout),
+    error,
+  }
   await update($, pane, p => (p.expanded === id ? { ...p, detail } : p))
 }
 
 async function toggleCommit($: EngineInterface, id: string) {
-  const p = await update($, pane, p => ({ ...p, expanded: p.expanded === id ? '' : id, detail: undefined, openFile: '' }))
+  const p = await update($, pane, p => ({
+    ...p,
+    expanded: p.expanded === id ? '' : id,
+    detail: undefined,
+    openFile: '',
+  }))
   if (p.expanded !== '') await load($, id)
 }
 
@@ -70,7 +104,10 @@ const toggleFile = ($: EngineInterface, path: string) =>
 async function explain($: EngineInterface, id: string) {
   const r = await jj($, ['show', '--git', '-r', id])
   await $.command
-    .run({ command: 'btw', args: `Explain this jj commit to me: what it changes and why.\n\n${r.stdout.slice(0, DIFF_CHARS)}` })
+    .run({
+      command: 'btw',
+      args: `Explain this jj commit to me: what it changes and why.\n\n${r.stdout.slice(0, DIFF_CHARS)}`,
+    })
     .catch(err => $.ui.toast(`Could not start /btw: ${String(err)}`))
 }
 
@@ -106,16 +143,19 @@ export const register: Register = on => {
       return (
         <Box key={`f-${f.path}`} flexDirection="column">
           <Button key={`file-${f.path}`} plain onPress={() => toggleFile($, f.path)}>
-            <Text dimColor>{isOpen ? '▾' : '▸'}</Text> <Text color={STATUS_COLOR[f.status]} bold>{f.status}</Text> {f.path}{' '}
-            <Text color="diffAdded">+{f.added}</Text> <Text color="diffRemoved">−{f.removed}</Text>
+            <Text dimColor>{isOpen ? '▾' : '▸'}</Text>{' '}
+            <Text color={STATUS_COLOR[f.status]} bold>
+              {f.status}
+            </Text>{' '}
+            {f.path} <Text color="diffAdded">+{f.added}</Text> <Text color="diffRemoved">−{f.removed}</Text>
           </Button>
           {isOpen &&
             (f.hunks === '' ? (
-              <Text dimColor>  no text changes (binary or mode only)</Text>
+              <Text dimColor> no text changes (binary or mode only)</Text>
             ) : (
               <Box flexDirection="column" marginY={1}>
                 <Code source={f.hunks} format="diff" path={f.path} />
-                {f.isCut && <Text dimColor>  … diff too long, rest not shown</Text>}
+                {f.isCut && <Text dimColor> … diff too long, rest not shown</Text>}
               </Box>
             ))}
         </Box>
@@ -124,7 +164,7 @@ export const register: Register = on => {
 
     const details = (c: JjCommit) => {
       const d = p.detail
-      if (d === undefined || d.id !== c.id) return <Text dimColor>  Loading…</Text>
+      if (d === undefined || d.id !== c.id) return <Text dimColor> Loading…</Text>
       const added = d.files.reduce((n, f) => n + f.added, 0)
       const removed = d.files.reduce((n, f) => n + f.removed, 0)
       const [title = '', ...rest] = d.description.split('\n')
@@ -165,7 +205,10 @@ export const register: Register = on => {
             return (
               <Box key={`row-${c.id}`} flexDirection="column">
                 <Button key={`c-${c.id}`} plain onPress={() => toggleCommit($, c.id)}>
-                  <Text dimColor>{isOpen ? '▾' : '▸'}</Text> <Text color={c.isCurrent ? 'suggestion' : undefined}>{c.isCurrent ? '@' : '○'} {c.id}</Text>{' '}
+                  <Text dimColor>{isOpen ? '▾' : '▸'}</Text>{' '}
+                  <Text color={c.isCurrent ? 'suggestion' : undefined}>
+                    {c.isCurrent ? '@' : '○'} {c.id}
+                  </Text>{' '}
                   {c.title || '(no description)'} <Text dimColor>{c.age}</Text>
                 </Button>
                 {isOpen && details(c)}

@@ -14,7 +14,12 @@ run)
   # The args become a command line for script(1); the attr names in them come from search.nixos.org, so refuse
   # anything outside what nix attr names and nixpkg.nu's own words use rather than escape it.
   for a in "$@"; do
-    case $a in '' | *[!A-Za-z0-9_.+:-]*) echo "Refusing odd argument: $a"; read -r _; exit 1 ;; esac
+    case $a in '' | *[!A-Za-z0-9_.+:-]*)
+      echo "Refusing odd argument: $a"
+      read -r _
+      exit 1
+      ;;
+    esac
   done
   log=$(mktemp --tmpdir nixpkg.XXXXXX.log)
   # One window at a time: two overlapping rebuilds can activate a system built before the other's edit.
@@ -31,7 +36,10 @@ run)
   if [ $rc -eq 0 ] || [ $rc -eq 130 ]; then
     rm -f "$log"
     # nvim closing is the end of an edit, leaving the shell the end of a try, anything else leaves its output to read
-    [ "$1" = edit ] || [ "$1" = try ] || [ $rc -eq 130 ] || { printf '\nPress Enter to close'; read -r _; }
+    [ "$1" = edit ] || [ "$1" = try ] || [ $rc -eq 130 ] || {
+      printf '\nPress Enter to close'
+      read -r _
+    }
     exit $rc
   fi
   prompt=$(nu "$dir/nixpkg.nu" report "$log" "$@")
@@ -55,6 +63,9 @@ notify)
   ;;
 ask | ask-text)
   # the agent's own window: pause only if it could not start
-  nu "$dir/nixpkg.nu" "$mode" "$@" || { printf '\nFailed. Press Enter to close'; read -r _; }
+  nu "$dir/nixpkg.nu" "$mode" "$@" || {
+    printf '\nFailed. Press Enter to close'
+    read -r _
+  }
   ;;
 esac

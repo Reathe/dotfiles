@@ -3,14 +3,14 @@
 -- Niri-like scrolling layout on every workspace, matching NixOS/DMS.
 -- Column widths are fractions of the screen, resized per column (see bindings.lua).
 hl.config({
-  general = {
-    layout = "scrolling",
-  },
-  scrolling = {
-    -- niri doesn't wrap focus or column moves around the ends
-    wrap_focus = false,
-    wrap_swapcol = false,
-  },
+	general = {
+		layout = "scrolling",
+	},
+	scrolling = {
+		-- niri doesn't wrap focus or column moves around the ends
+		wrap_focus = false,
+		wrap_swapcol = false,
+	},
 })
 
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general

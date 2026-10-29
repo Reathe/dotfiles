@@ -6,7 +6,14 @@ const PANE = {
   plugin: 'jj-log',
   component: 'Pane',
   requestId: 'jj-log',
-  props: { title: 'jj commits', isFocused: false, bodyColumns: 80, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
+  props: {
+    title: 'jj commits',
+    isFocused: false,
+    bodyColumns: 80,
+    placement: 'dock',
+    scroll: { offset: 0, bodyRows: 40 },
+    view: {},
+  },
 } as const
 
 const LOG = 'aaaaaaaa\t@\t\t1 hour ago\nbbbbbbbb\t\tfix: the thing\t2 days ago\n'
@@ -51,7 +58,9 @@ test('parses a git diff into files with status, counts and hunks', () => {
 
 test('a first hunk past the cap still shows, cut at a line', () => {
   const big = Array.from({ length: 10000 }, (_, i) => `+line ${i}`).join('\n')
-  const [file] = parseGitDiff(`diff --git a/big.txt b/big.txt\n--- a/big.txt\n+++ b/big.txt\n@@ -0,0 +1,10000 @@\n${big}\n`)
+  const [file] = parseGitDiff(
+    `diff --git a/big.txt b/big.txt\n--- a/big.txt\n+++ b/big.txt\n@@ -0,0 +1,10000 @@\n${big}\n`,
+  )
   expect(file?.isCut).toBe(true)
   expect(file?.hunks.startsWith('@@ -0,0 +1,10000 @@\n+line 0')).toBe(true)
   expect(file?.hunks.length).toBeLessThanOrEqual(40000)
@@ -64,7 +73,16 @@ test('a commit opens to its files, a file to its diff, Explain runs /btw', async
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('process.run', (_, e) => {
-    const stdout = e.argv[0] === 'git' ? '/r/.git\n/r/.git\n' : e.argv.includes('diff') ? DIFF : e.argv.includes('show') ? 'diff --git a/x b/x' : e.argv.includes('-r') ? META : LOG
+    const stdout =
+      e.argv[0] === 'git'
+        ? '/r/.git\n/r/.git\n'
+        : e.argv.includes('diff')
+          ? DIFF
+          : e.argv.includes('show')
+            ? 'diff --git a/x b/x'
+            : e.argv.includes('-r')
+              ? META
+              : LOG
     return { value: { exitCode: 0, stdout, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } } as never
   })
   on('command.run', (_, e) => {

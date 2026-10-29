@@ -11,11 +11,11 @@ let commands = mktemp --tmpdir --suffix .nu
 ^chezmoi --source $repo execute-template --file ($repo | path join dot_config/nushell/custom-commands.nu.tmpl) | save --force $commands
 
 # the fixer's lines for one layout file; a child nu, since `source` needs a path known when the script is parsed
-def fix [commands: string file: string] {
+def fix [commands: string, file: string] {
   ^nu -n -c $"source '($commands)'; zj-fix-layout \(open --raw '($file)' | lines\) | str join \(char nl\)" | lines
 }
 
-def check [ok: bool what: string] {
+def check [ok: bool, what: string] {
   if not $ok { error make --unspanned {msg: $"zellij-repair: ($what)"} }
 }
 

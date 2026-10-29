@@ -5,9 +5,9 @@
 --   omarchy menu keybindings --print
 
 local function unbind_all(keys)
-  for _, key in ipairs(keys) do
-    hl.unbind(key)
-  end
+	for _, key in ipairs(keys) do
+		hl.unbind(key)
+	end
 end
 
 ----------------------------------------------------------------------------
@@ -15,53 +15,53 @@ end
 ----------------------------------------------------------------------------
 
 unbind_all({
-  -- focus / move letters
-  "SUPER + J", -- was: toggle split
-  "SUPER + K", -- was: keybindings menu
-  "SUPER + L", -- was: workspace layout toggle
-  "SUPER + T", -- was: toggle float
-  "SUPER + W", -- was: close window
-  "SUPER + F", -- was: fullscreen
-  "SUPER + SHIFT + F", -- was: file manager
+	-- focus / move letters
+	"SUPER + J", -- was: toggle split
+	"SUPER + K", -- was: keybindings menu
+	"SUPER + L", -- was: workspace layout toggle
+	"SUPER + T", -- was: toggle float
+	"SUPER + W", -- was: close window
+	"SUPER + F", -- was: fullscreen
+	"SUPER + SHIFT + F", -- was: file manager
 
-  -- move uses Ctrl (was Omarchy utilities / group focus)
-  "SUPER + CTRL + H", -- was: hardware menu
-  "SUPER + CTRL + L", -- was: lock
-  "SUPER + CTRL + K", -- was: herdr keybindings
-  "SUPER + CTRL + I", -- was: idle lock toggle
-  "SUPER + CTRL + LEFT", -- was: group focus left
-  "SUPER + CTRL + RIGHT", -- was: group focus right
+	-- move uses Ctrl (was Omarchy utilities / group focus)
+	"SUPER + CTRL + H", -- was: hardware menu
+	"SUPER + CTRL + L", -- was: lock
+	"SUPER + CTRL + K", -- was: herdr keybindings
+	"SUPER + CTRL + I", -- was: idle lock toggle
+	"SUPER + CTRL + LEFT", -- was: group focus left
+	"SUPER + CTRL + RIGHT", -- was: group focus right
 
-  -- wheel: per-monitor workspaces (was e+1 / e-1)
-  "SUPER + mouse_down",
-  "SUPER + mouse_up",
+	-- wheel: per-monitor workspaces (was e+1 / e-1)
+	"SUPER + mouse_down",
+	"SUPER + mouse_up",
 
-  -- Shift+Left/Right move the column (was: swap window)
-  "SUPER + SHIFT + LEFT",
-  "SUPER + SHIFT + RIGHT",
+	-- Shift+Left/Right move the column (was: swap window)
+	"SUPER + SHIFT + LEFT",
+	"SUPER + SHIFT + RIGHT",
 
-  -- expand column (was: tiled full screen)
-  "SUPER + CTRL + F",
+	-- expand column (was: tiled full screen)
+	"SUPER + CTRL + F",
 
-  -- resize: rebind to Niri grow/shrink semantics
-  "SUPER + code:20",
-  "SUPER + code:21",
-  "SUPER + SHIFT + code:20",
-  "SUPER + SHIFT + code:21",
-  "SUPER + ALT + code:20",
-  "SUPER + ALT + code:21",
-  "SUPER + SHIFT + ALT + code:20",
-  "SUPER + SHIFT + ALT + code:21",
-  "SUPER + CTRL + code:20",
-  "SUPER + CTRL + code:21",
-  "SUPER + CTRL + SHIFT + code:20",
-  "SUPER + CTRL + SHIFT + code:21",
+	-- resize: rebind to Niri grow/shrink semantics
+	"SUPER + code:20",
+	"SUPER + code:21",
+	"SUPER + SHIFT + code:20",
+	"SUPER + SHIFT + code:21",
+	"SUPER + ALT + code:20",
+	"SUPER + ALT + code:21",
+	"SUPER + SHIFT + ALT + code:20",
+	"SUPER + SHIFT + ALT + code:21",
+	"SUPER + CTRL + code:20",
+	"SUPER + CTRL + code:21",
+	"SUPER + CTRL + SHIFT + code:20",
+	"SUPER + CTRL + SHIFT + code:21",
 
-  -- keybindings cheatsheet (was passwords)
-  "SUPER + SHIFT + SLASH",
+	-- keybindings cheatsheet (was passwords)
+	"SUPER + SHIFT + SLASH",
 
-  -- file manager cwd (was email webapp)
-  "SUPER + SHIFT + E",
+	-- file manager cwd (was email webapp)
+	"SUPER + SHIFT + E",
 })
 
 ----------------------------------------------------------------------------
@@ -131,10 +131,22 @@ o.bind("SUPER + SHIFT + CTRL + H", "Move window to left monitor", hl.dsp.window.
 o.bind("SUPER + SHIFT + CTRL + J", "Move window to down monitor", hl.dsp.window.move({ monitor = "d", follow = true }))
 o.bind("SUPER + SHIFT + CTRL + K", "Move window to up monitor", hl.dsp.window.move({ monitor = "u", follow = true }))
 o.bind("SUPER + SHIFT + CTRL + L", "Move window to right monitor", hl.dsp.window.move({ monitor = "r", follow = true }))
-o.bind("SUPER + SHIFT + CTRL + LEFT", "Move window to left monitor", hl.dsp.window.move({ monitor = "l", follow = true }))
-o.bind("SUPER + SHIFT + CTRL + DOWN", "Move window to down monitor", hl.dsp.window.move({ monitor = "d", follow = true }))
+o.bind(
+	"SUPER + SHIFT + CTRL + LEFT",
+	"Move window to left monitor",
+	hl.dsp.window.move({ monitor = "l", follow = true })
+)
+o.bind(
+	"SUPER + SHIFT + CTRL + DOWN",
+	"Move window to down monitor",
+	hl.dsp.window.move({ monitor = "d", follow = true })
+)
 o.bind("SUPER + SHIFT + CTRL + UP", "Move window to up monitor", hl.dsp.window.move({ monitor = "u", follow = true }))
-o.bind("SUPER + SHIFT + CTRL + RIGHT", "Move window to right monitor", hl.dsp.window.move({ monitor = "r", follow = true }))
+o.bind(
+	"SUPER + SHIFT + CTRL + RIGHT",
+	"Move window to right monitor",
+	hl.dsp.window.move({ monitor = "r", follow = true })
+)
 
 ----------------------------------------------------------------------------
 -- Workspaces (niri: Mod+U/I, Mod+Ctrl+U/I to move, Mod+Shift+N via Omarchy default)
@@ -172,9 +184,21 @@ o.bind("SUPER + CTRL + code:21", "Grow column width a lot", hl.dsp.layout("colre
 -- Height of a window stacked in a column
 o.bind("SUPER + SHIFT + code:20", "Shrink height", hl.dsp.window.resize({ x = 0, y = -100, relative = true }))
 o.bind("SUPER + SHIFT + code:21", "Grow height", hl.dsp.window.resize({ x = 0, y = 100, relative = true }))
-o.bind("SUPER + SHIFT + ALT + code:20", "Shrink height a little", hl.dsp.window.resize({ x = 0, y = -25, relative = true }))
-o.bind("SUPER + SHIFT + ALT + code:21", "Grow height a little", hl.dsp.window.resize({ x = 0, y = 25, relative = true }))
-o.bind("SUPER + CTRL + SHIFT + code:20", "Shrink height a lot", hl.dsp.window.resize({ x = 0, y = -300, relative = true }))
+o.bind(
+	"SUPER + SHIFT + ALT + code:20",
+	"Shrink height a little",
+	hl.dsp.window.resize({ x = 0, y = -25, relative = true })
+)
+o.bind(
+	"SUPER + SHIFT + ALT + code:21",
+	"Grow height a little",
+	hl.dsp.window.resize({ x = 0, y = 25, relative = true })
+)
+o.bind(
+	"SUPER + CTRL + SHIFT + code:20",
+	"Shrink height a lot",
+	hl.dsp.window.resize({ x = 0, y = -300, relative = true })
+)
 o.bind("SUPER + CTRL + SHIFT + code:21", "Grow height a lot", hl.dsp.window.resize({ x = 0, y = 300, relative = true }))
 
 -- niri: Mod+R preset widths, Mod+Ctrl+F expand to available width
