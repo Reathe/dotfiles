@@ -92,7 +92,10 @@ the startup link targets `mise which <kanataExe>`.
 `unstable` through `specialArgs` — so a package can be moved between the stable and unstable blocks in
 `.nix/modules/raf-user.nix` without touching the flake. Hosts live in `.nix/hosts/<host>/default.nix`
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
-`raf-user.nix`; system-level settings in `common.nix` or the host file.
+`raf-user.nix`; system-level settings in `common.nix` or the host file. A program whose setup outgrows a
+few lines (a service, an override, a helper script) gets its own module file, as `windows-vm.nix` does:
+`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, voxtype, wine), or for one machine's hardware
+`.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (sunshine, waydroid, windows-vm).
 
 `.flake-templates/<lang>/` (python, node, rust) are the flake's `templates`: a dev shell on nixos-unstable plus
 `.envrc` (`use flake`). The nushell command `mkproj <lang> [name]` (NixOS only) copies one, runs the language's own

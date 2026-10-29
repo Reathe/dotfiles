@@ -103,7 +103,7 @@ the tray icon's "Stop Windows" does, so tell the user not to use it during a run
   setup: `nu .tests/windows.nu setup`, then follow what it prints.
 - **permission denied on the Docker socket**: sudoless Docker is off. That is
   the user's decision (`omarchy setup security sudoless docker` on Omarchy, the
-  `docker` group in `.nix/hosts/desktop/default.nix` on NixOS); do not enable it
+  `docker` group in `.nix/hosts/desktop/windows-vm.nix` on NixOS); do not enable it
   yourself.
 
 Never read or print `~/.config/windows/credentials` beyond `USERNAME`, and never

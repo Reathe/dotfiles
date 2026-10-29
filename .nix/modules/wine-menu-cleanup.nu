@@ -2,7 +2,7 @@
 # vim: ft=nu:
 # Wine turns each Start Menu and Desktop shortcut (.lnk) into a launcher entry (.desktop) with icons, but never
 # removes them when the program uninstalls. This deletes the entries whose shortcut is gone, then the Wine icons
-# nothing uses anymore. Run by wine-menu-cleanup.service (raf-user.nix); tested by .tests/wine-menu-cleanup.nu.
+# nothing uses anymore. Run by wine-menu-cleanup.service (wine.nix); tested by .tests/wine-menu-cleanup.nu.
 # The shortcut a Wine launcher entry opens, as {prefix, root, parts}, or null for any other entry
 def shortcut [entry: string] {
   let exec = open --raw $entry | lines | where $it starts-with 'Exec=' | get 0? | default ''

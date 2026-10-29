@@ -8,7 +8,7 @@
 ![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)
 ![chezmoi](https://img.shields.io/badge/chezmoi-managed-1A1A1A)
 ![Nushell](https://img.shields.io/badge/shell-Nushell-4E9A06)
-![Neovim](https://img.shields.io/badge/editor-Neovim_(LazyVim)-57A143?logo=neovim&logoColor=white)
+![Neovim](<https://img.shields.io/badge/editor-Neovim_(LazyVim)-57A143?logo=neovim&logoColor=white>)
 
 ## Highlights
 
@@ -30,16 +30,16 @@
 
 ## What's inside
 
-| Area | Tools |
-| --- | --- |
-| Shell & prompt | [Nushell](https://www.nushell.sh/), [Starship](https://starship.rs/), [carapace](https://carapace.sh/) completions, zoxide, fzf |
-| Editor | [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/) and custom plugin specs |
-| Terminal & multiplexer | Ghostty, WezTerm, Windows Terminal, [Zellij](https://zellij.dev/) |
-| Version control | [Jujutsu (jj)](https://github.com/jj-vcs/jj) colocated with git, lazygit, GitHub CLI |
-| Linux desktop | [niri](https://github.com/YaLTeR/niri) scrolling Wayland compositor with DankMaterialShell, greetd |
-| Windows desktop | [komorebi](https://github.com/LGUG2Z/komorebi) + whkd tiling window manager |
-| Keyboard | [kanata](https://github.com/jtroo/kanata) (home-row mods, layers) |
-| Secrets | Bitwarden Secrets Manager |
+| Area                   | Tools                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Shell & prompt         | [Nushell](https://www.nushell.sh/), [Starship](https://starship.rs/), [carapace](https://carapace.sh/) completions, zoxide, fzf |
+| Editor                 | [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/) and custom plugin specs                                   |
+| Terminal & multiplexer | Ghostty, WezTerm, Windows Terminal, [Zellij](https://zellij.dev/)                                                               |
+| Version control        | [Jujutsu (jj)](https://github.com/jj-vcs/jj) colocated with git, lazygit, GitHub CLI                                            |
+| Linux desktop          | [niri](https://github.com/YaLTeR/niri) scrolling Wayland compositor with DankMaterialShell, greetd                              |
+| Windows desktop        | [komorebi](https://github.com/LGUG2Z/komorebi) + whkd tiling window manager                                                     |
+| Keyboard               | [kanata](https://github.com/jtroo/kanata) (home-row mods, layers)                                                               |
+| Secrets                | Bitwarden Secrets Manager                                                                                                       |
 
 ## Installation
 
@@ -92,8 +92,8 @@ sudo nixos-rebuild switch --flake ~/.local/share/chezmoi#nixos
 ├── .chezmoitemplates/        # Shared fragments (e.g. the kanata keyboard layout)
 ├── flake.nix, flake.lock     # NixOS flake (nixpkgs stable + unstable)
 ├── .nix/
-│   ├── hosts/<host>/         # Per-machine NixOS config + hardware
-│   └── modules/              # Shared system (common.nix) and user (raf-user.nix) modules
+│   ├── hosts/<host>/         # Per-machine NixOS config + hardware, and its own programs (sunshine.nix, waydroid.nix, …)
+│   └── modules/              # Shared system (common.nix) and user (raf-user.nix) modules, and programs it imports (dms.nix, wine.nix, …)
 ├── dot_config/               # → ~/.config (nvim, nushell, zellij, jj, niri, wezterm, ghostty, mise tool list, …)
 ├── dot_ssh/                  # → ~/.ssh (keys rendered from Bitwarden)
 ├── AppData/                  # Windows-only targets
