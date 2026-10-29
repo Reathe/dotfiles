@@ -72,5 +72,7 @@
     };
     defaultSession = "niri";
   };
+  # the cursor theme DMS applies (cursorSettings in .settings.json); missing, it falls back silently
+  environment.systemPackages = [ pkgs.phinger-cursors ];
   security.pam.services.greetd.enableGnomeKeyring = true; # unlock keyring on login (greetd, not dms-greeter, does the actual user auth)
 }

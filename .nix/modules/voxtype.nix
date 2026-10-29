@@ -7,7 +7,12 @@
 {
   users.users.raf = {
     extraGroups = [ "input" ]; # evdev access for voxtype's push-to-talk hotkey watcher
-    packages = [ unstable.voxtype-vulkan ];
+    packages = [
+      unstable.voxtype-vulkan
+      # pactl only (pipewire-pulse is the server): the voxtype DMS bar widget's mic bars need it on PATH;
+      # the daemon's own wrapper already has it
+      pkgs.pulseaudio
+    ];
   };
 
   systemd.user.services.voxtype = {

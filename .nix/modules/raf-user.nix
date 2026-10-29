@@ -65,10 +65,9 @@
         libreoffice
         yazi
         nautilus
-        pulseaudio # pactl only (pipewire-pulse is the server): the voxtype bar widget's mic bars need it
         jellyfin-desktop
         libnotify
-        wl-clipboard # also lets waydroid share the clipboard with the desktop
+        wl-clipboard
         btop-cuda
         nvtopPackages.nvidia
       ])
@@ -145,7 +144,6 @@
         uv
         xwayland-satellite # xwayland support
         papirus-icon-theme
-        phinger-cursors
         inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
         kdePackages.qtsvg
       ])
