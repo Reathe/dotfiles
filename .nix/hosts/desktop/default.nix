@@ -1,11 +1,4 @@
-{
-  inputs,
-  pkgs,
-  ...
-}:
-let
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-in
+{ pkgs, ... }:
 {
   imports = [
     ../../modules/common.nix
@@ -14,7 +7,6 @@ in
     ./sunshine.nix
     ./waydroid.nix
     ./windows-vm.nix
-    inputs.spicetify-nix.nixosModules.default
   ];
 
   # Define your hostname.
@@ -158,29 +150,8 @@ in
     pulse.enable = true;
   };
 
-  # Enable kanata.
-  services.kanata = {
-    enable = true;
-    keyboards.desktop.configFile = ../../../.chezmoitemplates/kanata.kbd;
-    # TCP server for the DMS kanataLayer bar widget (same port as the non-NixOS kanata.service).
-    keyboards.desktop.port = 5829;
-  };
-  systemd.services.kanata-desktop.serviceConfig = {
-    Restart = "on-failure";
-    RestartSec = "5s";
-  };
-
   # Install firefox.
   programs.firefox.enable = true;
-
-  programs.spicetify = {
-    enable = true;
-    wayland = true;
-    enabledExtensions = with spicePkgs.extensions; [
-      adblockify
-      shuffle
-    ];
-  };
 
   # Keep the state version explicit per host.
   system.stateVersion = "25.11";

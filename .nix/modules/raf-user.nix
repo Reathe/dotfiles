@@ -8,6 +8,8 @@
   # Programs whose setup outgrew a line or two
   imports = [
     ./dms.nix
+    ./kanata.nix
+    ./spicetify.nix
     ./voxtype.nix
     ./wine.nix
   ];
