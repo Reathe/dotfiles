@@ -7,6 +7,7 @@
     ./hardware-configuration.nix
     ./nvidia.nix
     ./ollama.nix
+    ./spam-remote.nix
     ./sunshine.nix
     ./waydroid.nix
     ./windows-vm.nix
