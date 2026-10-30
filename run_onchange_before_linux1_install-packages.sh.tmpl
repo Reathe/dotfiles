@@ -4,33 +4,8 @@
 {{ if eq .FORCE_RUN_ONCHANGE "true" -}}
 # random string to force run the script {{ randAlphaNum 50 }}
 {{- end }}
-# nix files hash: {{ include "flake.lock" | sha256sum }}
-# nix files hash: {{ include "flake.nix" | sha256sum }}
-# nix files hash: {{ include ".chezmoitemplates/kanata.kbd" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/common.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/raf-user.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/dms.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/kanata.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/niri.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/roblox.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/spicetify.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/steam.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/voxtype.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/wine.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/modules/wine-menu-cleanup.nu" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/boot.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/default.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/hardware-configuration.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/nvidia.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/ollama.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/spam-remote.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/sunshine.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/waydroid.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/waydroid-tray.py" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/windows-vm.nix" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/windows-vm-tray/Cargo.toml" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/windows-vm-tray/Cargo.lock" | sha256sum }}
-# nix files hash: {{ include ".nix/hosts/desktop/windows-vm-tray/src/main.rs" | sha256sum }}
+# Every file Nix reads (git-tracked, the same files Nix copies), so a new .nix file needs nothing here.
+# nix files hash: {{ output "sh" "-c" "cd \"$1\" && git ls-files -z flake.nix flake.lock .nix .chezmoitemplates/kanata.kbd | xargs -0 sha256sum" "sh" .chezmoi.sourceDir | sha256sum }}
 # nh shows a package diff; plain nixos-rebuild on a fresh install that has no nh yet.
 # A plain path is read as git+file, by root too: only tracked files are copied to the store, not .jj or worktrees.
 if command -v nh >/dev/null; then

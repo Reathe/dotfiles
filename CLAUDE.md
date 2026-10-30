@@ -61,10 +61,9 @@ the jj-log mod (on a copy with `dot_claude-plugin` renamed to `.claude-plugin`).
    so Nix reads it as `git+file` and copies only tracked files, not `.jj` or `.claude/worktrees`).
 
 The two paths are joined by `run_onchange_before_linux1_install-packages.sh.tmpl` (NixOS only): it embeds
-`sha256sum` of `flake.lock`, `flake.nix`, `.chezmoitemplates/kanata.kbd` and each `.nix/` file as
-comments, so **editing any of them changes the script's content hash and `chezmoi apply` re-runs the
-rebuild automatically**. The files are listed one by one: **a new `.nix` file needs its own hash line**,
-or edits to it alone won't trigger a rebuild (`nix flake check` catches a missing one).
+one `sha256sum` over every git-tracked file in `flake.lock`, `flake.nix`, `.chezmoitemplates/kanata.kbd` and
+`.nix/` (the same files Nix copies), so **editing or adding any of them changes the script's content hash and
+`chezmoi apply` re-runs the rebuild automatically**, with no per-file line to add.
 
 ### Packages outside NixOS: mise
 
