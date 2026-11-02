@@ -1,0 +1,4 @@
+[preview]
+# The defaults (600x900) are narrower than the preview column on a 1080p screen, about 720 pixels
+max_width = 800
+max_height = 1200

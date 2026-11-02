@@ -166,7 +166,9 @@ For the same reason a new token can't come from the env: `chezmoi init --prompt`
 - Nushell is the default shell; scripts use `#!/usr/bin/env nu` (not `lookPath`: nu may not exist yet when templates render) and `# vim: ft=nu:`. Aliases go in
   `dot_config/nushell/add_alias.nu.tmpl`, functions in `custom-commands.nu.tmpl`.
 - Terminals (ghostty, Windows Terminal, WezTerm) run `dot_config/nushell/start-zellij.nu`, which repairs dead
-  sessions and execs zellij, whose panes run nu. config.nu starts no zellij, so plain `nu` stays a plain shell.
+  sessions and runs zellij, whose panes run nu. config.nu starts no zellij, so plain `nu` stays a plain shell.
+- `y` (yazi) under ghostty leaves zellij for as long as yazi runs, since zellij can't pass ghostty real images: it ends
+  the window's zellij client, and `start-zellij.nu` runs yazi there, then reattaches.
 - Neovim is a LazyVim setup: config in `dot_config/.nvim/lua/config/`, plugin specs one file per concern
   in `dot_config/.nvim/lua/plugins/`.
 - CLI tools go in `dot_config/mise/` (not NixOS); NixOS packages live in `.nix/`; Windows GUI/system

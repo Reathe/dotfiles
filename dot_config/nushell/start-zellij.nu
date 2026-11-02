@@ -4,7 +4,7 @@
 # welcome screen can resurrect one, then become zellij, whose panes run nu (its default_shell). config.nu starts no
 # zellij, so nu anywhere else (ssh, nvim, scripts) stays a plain shell.
 source env.nu # zellij itself keeps EDITOR, GIT_SSH and the PATH additions, as when nu started it
-use custom-commands.nu "zellij repair-sessions"
+use custom-commands.nu ["zellij repair-sessions" YAZI_REQUEST]
 use std/util null-device
 
 zellij repair-sessions
@@ -13,4 +13,18 @@ zellij repair-sessions
 # It fails when another window already shows it; that one is attached to as well. No pipe for its output: on Windows
 # the background server inherits it and never closes it, so reading it to the end (complete) never returns.
 try { zellij --layout welcome attach --create-background welcome o+e> (null-device) }
-exec zellij attach welcome
+# Ghostty shows real images, but not through zellij: y (custom-commands.nu) leaves a request and ends this client, so
+# yazi runs here and the session comes back when it quits
+mut session = "welcome"
+loop {
+  zellij attach $session
+  if not ($YAZI_REQUEST | path exists) { break }
+  let request = open $YAZI_REQUEST
+  rm $YAZI_REQUEST
+  $session = $request.session
+  try {
+    cd $request.cwd
+    ^yazi ...$request.args --cwd-file $request.tmp
+  }
+  touch $"($request.tmp).done"
+}

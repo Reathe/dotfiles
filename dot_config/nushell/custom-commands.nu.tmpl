@@ -19,10 +19,37 @@ export def --env refreshpath [] {
   $env.PATH = ($machine_path | append $user_path | append $env.PATH | uniq -i)
 }
 
+# Where y asks start-zellij.nu to run yazi
+export const YAZI_REQUEST = $nu.temp-dir | path join "yazi-outside-zellij.nuon"
+
+# The zellij client showing a session, if start-zellij.nu started it: the other end of a connection to the session's
+# socket (its command line can't tell: after switching sessions it still names the first one).
+# shortcut: with two windows on one session it picks the first, maybe not y's, replace it if zellij can ever name a client
+def zellij-client [session: string] {
+  let sockets = ^ss -xpn | lines | parse -r '^\S+\s+\S+\s+\d+\s+\d+\s+(?<path>\S+) (?<inode>\d+)\s+\S+ (?<peer>\d+)\s*(?<users>.*)$'
+  let peers = $sockets | where path ends-with $"/($session)" | get peer
+  let processes = ps -l
+  $sockets | where inode in $peers | get users | parse -r 'pid=(?<pid>\d+)' | get pid | into int | where {|client|
+    let parent = $processes | where pid == $client | get ppid.0?
+    $processes | where pid == $parent and command =~ "start-zellij" | is-not-empty
+  } | get 0?
+}
+
 # yazi, then cd to the folder it was in on quit
+# Inside zellij under ghostty it ends the window's client, so start-zellij.nu runs yazi there with real images (through
+# zellij, ghostty only gets text blocks) and reattaches. Without start-zellij.nu, yazi runs in the pane with text blocks
 export def --env y [...args] {
   let tmp = mktemp -t "yazi-cwd.XXXXXX"
-  ^yazi ...$args --cwd-file $tmp
+  let client = if "ZELLIJ" in $env and $env.TERM_PROGRAM? == "ghostty" { zellij-client $env.ZELLIJ_SESSION_NAME }
+  if $client != null {
+    {session: $env.ZELLIJ_SESSION_NAME cwd: $env.PWD args: $args tmp: $tmp} | to nuon | save -f $YAZI_REQUEST
+    # `zellij action detach` only detaches that command's own client; SIGTERM detaches a client (on_force_close's default)
+    kill $client
+    while not ($"($tmp).done" | path exists) { sleep 100ms }
+    rm $"($tmp).done"
+  } else {
+    ^yazi ...$args --cwd-file $tmp
+  }
   let cwd = open $tmp
   if $cwd != "" and $cwd != $env.PWD {
     cd $cwd
