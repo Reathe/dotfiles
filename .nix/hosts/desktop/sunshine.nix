@@ -10,6 +10,8 @@
     # Unpinned, it tries the xdg portal first, whose RemoteDesktop session fails with nobody at the
     # screen to approve it, and then hangs before listening. KMS capture fails on the NVIDIA card.
     settings.capture = "wlr";
+    # The web UI reached over the tailnet by hostname; otherwise CSRF protection blocks its forms.
+    settings.csrf_allowed_origins = "https://nixos:47990";
     # Capture on the GPU niri renders on (the NVIDIA, pinned in its config.kdl, as it otherwise
     # follows the boot GPU): screencopy can't bind another GPU's dmabufs (black stream). By PCI
     # path, since card/renderD numbers shift between boots. Without CUDA, NVENC would copy every
