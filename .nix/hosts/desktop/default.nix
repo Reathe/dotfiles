@@ -8,6 +8,7 @@
     ./nvidia.nix
     ./ollama.nix
     ./spam-remote.nix
+    ./spam-engine.nix
     ./sunshine.nix
     ./waydroid.nix
     ./windows-vm.nix
