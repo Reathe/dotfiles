@@ -74,6 +74,17 @@
     defaultSession = "niri";
   };
   # the cursor theme DMS applies (cursorSettings in .settings.json); missing, it falls back silently
-  environment.systemPackages = [ pkgs.phinger-cursors ];
+  environment.systemPackages = [
+    pkgs.phinger-cursors
+    unstable.dux-files
+  ];
+
+  # The DMS file picker (Dux Files) for every app's open/save dialogs, through the portal. Stable nixpkgs has no
+  # programs.dux-files module yet, so this is what unstable's does with portal.enable.
+  services.dbus.packages = [ unstable.dux-files ];
+  xdg.portal.extraPortals = [ unstable.dux-files ];
+  programs.niri.useNautilus = false; # on by default, it keeps Nautilus around for the GNOME portal's picker
+  # without Nautilus, niri's module picks the GTK one
+  xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = pkgs.lib.mkForce "dfiles";
   security.pam.services.greetd.enableGnomeKeyring = true; # unlock keyring on login (greetd, not dms-greeter, does the actual user auth)
 }

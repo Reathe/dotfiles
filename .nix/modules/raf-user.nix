@@ -72,7 +72,6 @@
         lmstudio
         libreoffice
         yazi
-        nautilus
         jellyfin-desktop
         libnotify
         wl-clipboard
@@ -148,11 +147,7 @@
     };
   };
 
-  services.gvfs.enable = true; # Nautilus's trash, phones and network places
-  programs.nautilus-open-any-terminal = {
-    enable = true;
-    terminal = "ghostty";
-  };
+  services.gvfs.enable = true; # trash, phones and network places for GTK apps
 
   security.polkit.enable = true; # polkit
 }
