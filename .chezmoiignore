@@ -7,6 +7,7 @@ flake.lock
 {{- if not (or (stat "/usr/share/omarchy") (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.name "NixOS"))) }}
 {{- /* Ignore outside Omarchy and NixOS (which runs Omarchy's Windows VM) */}}
 .local/share/applications/windows-vm.desktop
+.claude/skills/windows-vm
 {{- end }}
 {{- if ne .chezmoi.os "windows" }}
 {{- /* Ignore on non-Windows (Linux/NixOS) */}}
