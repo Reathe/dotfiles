@@ -1,13 +1,33 @@
-# DankMaterialShell: the bar/shell on niri (dms-shell) and its login screen (dms-greeter)
+# Dux Shell (DMS, formerly DankMaterialShell): the bar/shell on niri, its login screen (dux-greeter) and the rest
+# of the Dux suite: Files (also every app's file picker), Calendar and Search
 {
   pkgs,
   unstable,
   ...
 }:
+let
+  # The 2.x modules, from unstable: stable's dms-shell/dms-greeter were written for 1.x (they add dependencies 2.x
+  # builds in) and stable has no dux-files/calendar/search modules. Each one's package defaults to pkgs.<name>,
+  # which stable lacks, so every package below is set from unstable.
+  unstableModule = path: "${unstable.path}/nixos/modules/${path}";
+in
 {
-  imports = [ ./niri.nix ]; # the greeter runs on niri and logs into its session
+  imports = [
+    ./niri.nix # the greeter runs on niri and logs into its session
+    (unstableModule "programs/wayland/dux-shell.nix")
+    (unstableModule "services/display-managers/dux-greeter.nix")
+    (unstableModule "programs/dux-files.nix")
+    (unstableModule "programs/dux-calendar.nix")
+    (unstableModule "programs/dux-search.nix")
+  ];
+  # their options clash with the unstable modules' renames (programs.dms-shell → programs.dux-shell)
+  disabledModules = [
+    "programs/wayland/dms-shell.nix"
+    "services/display-managers/dms-greeter.nix"
+    "programs/dsearch.nix"
+  ];
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
     # Two `dms open` picker bugs left .exe files with no app to pick:
     # - it types files by Go's built-in table, where .exe is application/octet-stream, which no app claims:
@@ -16,10 +36,10 @@
     # If upstream changes either spot, --replace-fail stops the build; a fix made elsewhere would leave the patch
     # applying silently, so a new version warns until checked: drop the override, or bump 2.1.2.
     package =
-      pkgs.lib.warnIf (unstable.dms-shell.version != "2.1.2")
-        "dms-shell ${unstable.dms-shell.version}: check whether the open-with picker patch in dms.nix is still needed, then bump 2.1.2 there"
+      pkgs.lib.warnIf (unstable.dux-shell.version != "2.1.2")
+        "dux-shell ${unstable.dux-shell.version}: check whether the open-with picker patch in dms.nix is still needed, then bump 2.1.2 there"
         (
-          unstable.dms-shell.overrideAttrs (old: {
+          unstable.dux-shell.overrideAttrs (old: {
             postPatch = (old.postPatch or "") + ''
               substituteInPlace cmd/dms/commands_open.go \
                 --replace-fail '"net/url"' '"net/url"; "os/exec"' \
@@ -30,25 +50,13 @@
             '';
           })
         );
-
-    systemd = {
-      enable = true; # Systemd service for auto-start
-      restartIfChanged = true; # Auto-restart dms.service when dms-shell changes
-    };
-
-    # Core features
-    enableSystemMonitoring = true; # System monitoring widgets (dgop)
-    enableVPN = true; # VPN management widget
-    enableDynamicTheming = true; # Wallpaper-based theming (matugen)
-    enableAudioWavelength = true; # Audio visualizer (cava)
-    enableCalendarEvents = true; # Calendar integration (khal)
-    enableClipboardPaste = true; # Pasting from the clipboard history (wtype)
+    quickshell.package = unstable.quickshell; # the version 2.x is released against (the greeter follows it)
   };
 
   services.displayManager = {
-    dms-greeter = {
+    dux-greeter = {
       enable = true;
-      package = unstable.dms-greeter;
+      package = unstable.dux-greeter;
       compositor = {
         name = "niri"; # Or "hyprland" or "sway"
         customConfig = ''
@@ -64,7 +72,7 @@
           }
         '';
       };
-      # Sync your user's DankMaterialShell theme with the greeter. You'll probably want this
+      # Sync your user's DMS theme with the greeter
       configHome = "/home/raf";
     };
     autoLogin = {
@@ -73,18 +81,35 @@
     };
     defaultSession = "niri";
   };
-  # the cursor theme DMS applies (cursorSettings in .settings.json); missing, it falls back silently
-  environment.systemPackages = [
-    pkgs.phinger-cursors
-    unstable.dux-files
-  ];
 
-  # The DMS file picker (Dux Files) for every app's open/save dialogs, through the portal. Stable nixpkgs has no
-  # programs.dux-files module yet, so this is what unstable's does with portal.enable.
-  services.dbus.packages = [ unstable.dux-files ];
-  xdg.portal.extraPortals = [ unstable.dux-files ];
+  # The file manager, and the file picker for every app's open/save dialogs, through the portal
+  programs.dux-files = {
+    enable = true;
+    package = unstable.dux-files;
+    portal.enable = true;
+  };
   programs.niri.useNautilus = false; # on by default, it keeps Nautilus around for the GNOME portal's picker
   # without Nautilus, niri's module picks the GTK one
   xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = pkgs.lib.mkForce "dfiles";
-  security.pam.services.greetd.enableGnomeKeyring = true; # unlock keyring on login (greetd, not dms-greeter, does the actual user auth)
+
+  # The calendar app; its service is the backend for the DMS calendar's events (2.x dropped khal)
+  programs.dux-calendar = {
+    enable = true;
+    package = unstable.dux-calendar;
+    quickshell.package = unstable.quickshell;
+    systemd.enable = true;
+  };
+
+  # The file index behind the launcher's file search
+  programs.dux-search = {
+    enable = true;
+    package = unstable.dux-search;
+  };
+
+  # DMS's power profile switch; the 1.x module turned it on, the 2.x one doesn't
+  services.power-profiles-daemon.enable = true;
+
+  # the cursor theme DMS applies (cursorSettings in .settings.json); missing, it falls back silently
+  environment.systemPackages = [ pkgs.phinger-cursors ];
+  security.pam.services.greetd.enableGnomeKeyring = true; # unlock keyring on login (greetd, not dux-greeter, does the actual user auth)
 }

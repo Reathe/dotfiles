@@ -321,7 +321,7 @@ window-rule {
 // Named workspaces always exist, first on their output in this order: Mod+1..4. Reordering them on the
 // bar lasts until logout; reorder these lines to keep it. Which apps open on each is set in DMS
 // (Mod+Shift+W, Workspace field), saved to dms/.windowrules.kdl in this repo.
-// The DMS bar shows each one as an icon (workspaceNameIcons in DankMaterialShell/.settings.json).
+// The DMS bar shows each one as an icon (workspaceNameIcons in dms/.settings.json).
 workspace "code"
 workspace "chat"
 workspace "media"
@@ -347,7 +347,7 @@ window-rule {
 // Open dms windows as floating by default
 window-rule {
     match app-id=r#"org.quickshell$"#
-    match app-id=r#"com.danklinux.dms$"#
+    match app-id=r#"dev.duxlabs.shell$"#
     open-floating true
 }
 debug {

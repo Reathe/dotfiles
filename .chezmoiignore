@@ -26,7 +26,7 @@ AppData*
 {{- /* Ignore on non-NixOS Linux */}}
 .config/opencode
 .config/television
-.config/DankMaterialShell/plugins/nixPackages
+.config/dms/plugins/nixPackages
 {{ end -}}
 {{ else }}
 {{- /* Ignore on Windows */}}
@@ -37,7 +37,7 @@ AppData*
 .config/kanata*
 .config/systemd
 .config/niri
-.config/DankMaterialShell
+.config/dms
 .config/voxtype
 .config/omarchy
 .config/hypr

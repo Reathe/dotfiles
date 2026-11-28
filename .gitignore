@@ -1,7 +1,7 @@
 # voxtype writes backups next to its config; only config.toml is tracked
 dot_config/.voxtype/*
 !dot_config/.voxtype/config.toml
-# DankMaterialShell's matugen writes these through the ~/.config/nvim symlink; per-machine, regenerated
+# DMS's matugen writes these through the ~/.config/nvim symlink; per-machine, regenerated
 dot_config/.nvim/colors/dms.lua
 dot_config/.nvim/lua/lualine/themes/dms.lua
 # a Nix fetcher cache (fetcher-cache-v4.sqlite) was committed from here once; it is machine-local

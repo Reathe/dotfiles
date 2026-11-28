@@ -1,0 +1,3 @@
+# The pre-2.0 DMS config dir: its files moved to .config/dms. Left behind, it holds only links chezmoi made, which
+# block DMS's own migration of it ("still has entries that also exist"); once it's gone DMS leaves the path alone.
+.config/DankMaterialShell

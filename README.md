@@ -36,7 +36,7 @@
 | Editor                 | [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/) and custom plugin specs                                   |
 | Terminal & multiplexer | Ghostty, WezTerm, Windows Terminal, [Zellij](https://zellij.dev/)                                                               |
 | Version control        | [Jujutsu (jj)](https://github.com/jj-vcs/jj) colocated with git, lazygit, GitHub CLI                                            |
-| Linux desktop          | [niri](https://github.com/YaLTeR/niri) scrolling Wayland compositor with DankMaterialShell, greetd                              |
+| Linux desktop          | [niri](https://github.com/YaLTeR/niri) scrolling Wayland compositor with Dux Shell (DMS), greetd                                |
 | Windows desktop        | [komorebi](https://github.com/LGUG2Z/komorebi) + whkd tiling window manager                                                     |
 | Keyboard               | [kanata](https://github.com/jtroo/kanata) (home-row mods, layers)                                                               |
 | Secrets                | Bitwarden Secrets Manager                                                                                                       |

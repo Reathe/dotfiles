@@ -6,7 +6,7 @@
 let idx = nu ($nu.default-config-dir | path join nh-search-index.nu)
 if $idx != "" { $env.NH_SEARCH_BACKEND_VERSION = $idx }
 
-# The repo this plugin lives in: its folder is linked from <repo>/dot_config/DankMaterialShell/.plugins/nixPackages.
+# The repo this plugin lives in: its folder is linked from <repo>/dot_config/dms/.plugins/nixPackages.
 # NIXPKG_SRC points at another source tree (used to test installs on a copy).
 def src [] {
   $env.NIXPKG_SRC? | default ($env.FILE_PWD | path expand | path dirname --num-levels 4)
@@ -432,7 +432,7 @@ def "main update" [list: string] {
 
 # The plugin's settings page (DMS saves it to plugin_settings.json); read at use so changes need no reload
 def setting [key: string, fallback: string] {
-  let file = $env.HOME | path join .config/DankMaterialShell/plugin_settings.json
+  let file = $env.HOME | path join .config/dms/plugin_settings.json
   try {
     open $file | get nixPackages | get $key
   } catch {
@@ -455,8 +455,8 @@ def save-prompt [what: string, output: string] {
   let dir = $env.HOME | path join .cache/nixpkg-errors
   mkdir $dir
   let file = $dir | path join $"(date now | format date '%Y%m%d-%H%M%S-%f').md"
-  let plugin = src | path join dot_config/DankMaterialShell/.plugins/nixPackages
-  $"The nixPackages launcher plugin for DankMaterialShell failed while running: ($what)
+  let plugin = src | path join dot_config/dms/.plugins/nixPackages
+  $"The nixPackages launcher plugin for DMS failed while running: ($what)
 
 Its code is in ($plugin): nixpkg.nu is the backend, run.sh runs it in a terminal, NixPackagesLauncher.qml is the
 launcher side, installed.nix reads package versions. It edits .nix/modules/raf-user.nix and flake.lock in (src),
