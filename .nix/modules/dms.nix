@@ -60,13 +60,6 @@ in
       compositor = {
         name = "niri"; # Or "hyprland" or "sway"
         customConfig = ''
-          output "DP-6" {
-              mode "1920x1080@60"
-              focus-at-startup
-              scale 1
-              transform "normal"
-              position x=0 y=0
-          }
           hotkey-overlay {
               skip-at-startup
           }

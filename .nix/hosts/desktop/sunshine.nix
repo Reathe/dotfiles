@@ -20,13 +20,4 @@
     settings.encoder = "nvenc";
     settings.adapter_name = "/dev/dri/by-path/pci-0000:01:00.0-render";
   };
-  # Sunshine needs a connected display to capture, so force the Samsung's port (HDMI-A-2, NVIDIA)
-  # on with a generated 1080p60 EDID: it stays "connected" when the monitor is off or unplugged.
-  hardware.display = {
-    edid.modelines."1080p60" = "148.50 1920 2008 2052 2200 1080 1084 1089 1125 +hsync +vsync";
-    outputs."HDMI-A-2" = {
-      edid = "1080p60.bin";
-      mode = "e";
-    };
-  };
 }
