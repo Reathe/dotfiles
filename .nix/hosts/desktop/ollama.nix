@@ -1,10 +1,12 @@
 # Ollama: local LLMs on the NVIDIA card (CUDA build)
 { unstable, ... }:
 {
-  imports = [ ./nvidia.nix ]; # its driver, and the cache that has ollama-cuda
+  imports = [ ./nvidia.nix ]; # its driver
 
   services.ollama = {
     enable = true;
-    package = unstable.ollama-cuda; # not overridden, so cache.nixos-cuda.org has it
+    # Only this card's arch (RTX 3060, Ampere): the stock build compiles CUDA for 10 archs, which takes
+    # hours whenever cache.nixos-cuda.org lags behind nixos-unstable; this one is always built locally.
+    package = unstable.ollama-cuda.override { cudaArches = [ "sm_86" ]; };
   };
 }
