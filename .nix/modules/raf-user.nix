@@ -13,6 +13,7 @@
     ./roblox.nix
     ./spicetify.nix
     ./steam.nix
+    ./tailscale.nix
     ./voxtype.nix
     ./wine.nix
   ];
@@ -120,11 +121,6 @@
 
   services = {
     ratbagd.enable = true; # for logitech mouse
-    tailscale = {
-      enable = true;
-      # Enable tailscale at startup
-      # use tailscale login
-    };
     gnome.gnome-keyring.enable = true; # secret service
     # nix-flatpak (flake.nix) installs services.flatpak.packages from Flathub at activation (Sober: roblox.nix)
     flatpak = {
