@@ -10,16 +10,18 @@ $env.config = {
   # SQLite keeps each command's folder, duration, exit code and session; isolation keeps up-arrow per
   # zellij pane. ctrl-r's television channel reads it (television/cable/nu-history.toml)
   history: {file_format: sqlite, isolation: true, sync_on_enter: true}
-  keybindings: [
-    {
-      name: homerow_enter
-      modifier: control
-      keycode: char_m
-      mode: [vi_normal vi_insert]
-      event: {send: enter}
-    }
-  ]
 }
+
+# Append: the list already holds nushell's own bindings (Tab completion among them), which assigning would drop
+$env.config.keybindings ++= [
+  {
+    name: homerow_enter
+    modifier: control
+    keycode: char_m
+    mode: [vi_normal vi_insert]
+    event: {send: enter}
+  }
+]
 
 source ($nu.default-config-dir | path join 'add_alias.nu')
 
