@@ -24,7 +24,7 @@ echo install winget packages
 winget install jdx.mise git.git BrechtSanders.WinLibs.POSIX.UCRT DEVCOM.JetBrainsMonoNerdFont -s winget --accept-package-agreements --accept-source-agreements -h --disable-interactivity
 
 {{ if eq .INSTALL_EXTRAS "true" -}}
-winget install AntibodySoftware.WizTree voidtools.Everything Microsoft.VisualStudioCode Zen-Team.Zen-Browser -s winget --accept-package-agreements --accept-source-agreements -h --disable-interactivity
+winget install AntibodySoftware.WizTree voidtools.Everything Microsoft.VisualStudioCode Zen-Team.Zen-Browser LocalSend.LocalSend -s winget --accept-package-agreements --accept-source-agreements -h --disable-interactivity
 {{ end -}}
 
 @echo off

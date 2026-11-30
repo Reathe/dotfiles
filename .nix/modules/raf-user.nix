@@ -93,6 +93,8 @@
         chromium
         google-chrome
         cava
+        qbittorrent
+        plex
       ]);
   };
 
@@ -114,6 +116,7 @@
       nix-direnv.enable = true; # cached `use flake` / `use nix`
     };
     amnezia-vpn.enable = true;
+    localsend.enable = true; # also opens its port, 53317, to find and receive from devices on the LAN
     # `, ffprobe` runs a command from whichever package has it; nix-locate (prebuilt weekly index) also
     # backs nushell's command-not-found hook in config.nu
     nix-index-database.comma.enable = true;
