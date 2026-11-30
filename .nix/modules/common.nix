@@ -1,6 +1,6 @@
 _: {
   # Set your time zone.
-  time.timeZone = "Europe/Paris";
+  time.timeZone = "Asia/Yerevan";
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";

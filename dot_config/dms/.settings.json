@@ -170,13 +170,16 @@
   "muxType": "zellij",
   "muxUseCustomCommand": true,
   "matugenTemplateNeovim": true,
-  "displayNameMode": "model",
+  "displayNameMode": "system",
   "screenPreferences": {
     "wallpaper": [
       "all"
     ],
     "lockScreen": [
       "DP-6"
+    ],
+    "osd": [
+      "all"
     ]
   },
   "displayProfileAutoSelect": true,
@@ -299,19 +302,15 @@
       "hoverPopoutDelay": 150,
       "island": false,
       "followInterfaceStyle": true,
-      "widgetFollowInterfaceStyle": true
+      "widgetFollowInterfaceStyle": true,
+      "hideOnLastDisplay": false
     },
     {
       "id": "bar1779615303870",
       "name": "Bar 2",
       "enabled": true,
       "position": 0,
-      "screenPreferences": [
-        {
-          "name": "HDMI-A-2",
-          "model": "VG245"
-        }
-      ],
+      "screenPreferences": [],
       "showOnLastDisplay": false,
       "leftWidgets": [
         {
@@ -714,5 +713,6 @@
     }
   ],
   "lockScreenShowPowerActions": true,
-  "displaySnapToEdge": true
+  "displaySnapToEdge": true,
+  "calendarBackend": "auto"
 }
