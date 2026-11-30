@@ -20,7 +20,7 @@ mode = "push_to_talk"
 [audio]
 # Audio input device ("default" uses system default)
 # List devices with: pactl list sources short
-device = "default"
+device = "sysdefault"
 
 # Sample rate in Hz (whisper expects 16000)
 sample_rate = 16000
