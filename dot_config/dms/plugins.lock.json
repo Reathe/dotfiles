@@ -4,6 +4,10 @@
     "voxtype": {
       "repo": "https://github.com/psyreactor/dms-voxtype",
       "commit": "3e763839028e6a763661a6967f3076dd8f12edf3"
+    },
+    "warpToggle": {
+      "repo": "https://github.com/ahmed-mekky/dms-warp-toggle",
+      "commit": "ba966c2e05999e8044019119c56169929db5f6ff"
     }
   }
 }

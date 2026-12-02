@@ -130,6 +130,7 @@
       enable = true;
       update.auto.enable = true; # weekly
     };
+    cloudflare-warp.enable = true;
   };
 
   environment = {
