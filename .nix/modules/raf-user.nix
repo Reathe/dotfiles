@@ -16,6 +16,7 @@
     ./tailscale.nix
     ./voxtype.nix
     ./wine.nix
+    ./jelly.nix
   ];
 
   # Define a user account. Don't forget to set a password with `passwd`.
@@ -94,7 +95,6 @@
         google-chrome
         cava
         qbittorrent
-        plex
       ]);
   };
 
