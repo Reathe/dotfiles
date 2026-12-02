@@ -22,6 +22,7 @@ AppData*
 .config/mise
 .config/hypr
 .config/systemd/user/kanata.service
+result
 {{ else }}
 {{- /* Ignore on non-NixOS Linux */}}
 .config/opencode

@@ -6,3 +6,4 @@ dot_config/.nvim/colors/dms.lua
 dot_config/.nvim/lua/lualine/themes/dms.lua
 # a Nix fetcher cache (fetcher-cache-v4.sqlite) was committed from here once; it is machine-local
 .nix/.nix-cache/
+result
