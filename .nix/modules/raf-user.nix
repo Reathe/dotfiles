@@ -95,6 +95,8 @@
         cava
         qbittorrent
         vesktop
+        lutris
+        hydralauncher
       ]);
   };
 

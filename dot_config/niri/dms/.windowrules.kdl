@@ -53,6 +53,18 @@ window-rule {
     open-on-workspace "code"
 }
 
+// @id=wr_1796307196332175098 @name=hydralauncher
+window-rule {
+    match app-id="^hydralauncher$"
+    open-on-workspace "games"
+}
+
+// @id=wr_1796335446164650034 @name=net.lutris.Lutris
+window-rule {
+    match app-id="^net.lutris.Lutris$"
+    open-on-workspace "games"
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
