@@ -63,7 +63,6 @@
         rustfmt
         nix-search-tv
         television
-        vesktop
         jjui
         plex-desktop
         telegram-desktop
@@ -95,6 +94,7 @@
         google-chrome
         cava
         qbittorrent
+        vesktop
       ]);
   };
 
