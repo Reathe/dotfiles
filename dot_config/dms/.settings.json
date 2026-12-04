@@ -493,6 +493,9 @@
   "launcherPluginVisibility": {
     "dms_settings_search": {
       "allowWithoutTrigger": true
+    },
+    "dms_vpn": {
+      "allowWithoutTrigger": true
     }
   },
   "configVersion": 42,
@@ -758,5 +761,6 @@
   ],
   "lockScreenShowPowerActions": true,
   "displaySnapToEdge": true,
-  "calendarBackend": "auto"
+  "calendarBackend": "auto",
+  "spotlightBarShowModeChips": true
 }
