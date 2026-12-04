@@ -60,4 +60,10 @@ _: {
   };
   # not trustedInterfaces: that would open every port to the tailnet
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+
+  # UPnP discovery: the router answers a multicast M-SEARCH from its own address, which conntrack
+  # doesn't link to the request, so without this the reply is dropped and apps find no router.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p udp --sport 1900 -s 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16 -j nixos-fw-accept
+  '';
 }
