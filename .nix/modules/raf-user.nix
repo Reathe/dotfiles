@@ -8,6 +8,7 @@
   # Programs whose setup outgrew a line or two
   imports = [
     ./dms.nix
+    ./hydralauncher.nix
     ./kanata.nix
     ./niri.nix
     ./roblox.nix
@@ -96,7 +97,6 @@
         qbittorrent
         vesktop
         lutris
-        hydralauncher
       ]);
   };
 
