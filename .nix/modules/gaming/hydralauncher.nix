@@ -4,9 +4,9 @@
 # Its game shortcuts' Exec is $APPIMAGE, else $PORTABLE_EXECUTABLE_FILE, else its own binary: here the
 # unwrapped one in the extracted store path, which can't find its libs outside the FHS env (and dies
 # at the next GC). Point it at the stable wrapper; PORTABLE_EXECUTABLE_FILE only does more on Windows.
-{ unstable, ... }:
+{ pkgs, ... }:
 let
-  inherit (unstable) appimageTools;
+  inherit (pkgs) appimageTools;
 in
 {
   # its built-in torrent downloader listens on 5881; peers can't connect in without this
@@ -14,7 +14,7 @@ in
   networking.firewall.allowedUDPPorts = [ 5881 ];
 
   users.users.raf.packages = [
-    (unstable.hydralauncher.override {
+    (pkgs.hydralauncher.override {
       appimageTools = appimageTools // {
         wrapType2 =
           args:

@@ -38,6 +38,15 @@
     packages =
       (with pkgs; [
         # NixOS 26.11 (stable). Move a package to the unstable block below to use nixos-unstable instead.
+        neovim
+        carapace
+        lazygit
+        zellij
+        cava
+        lutris
+        chromium
+        google-chrome
+        vesktop
         git
         ghostty
         zoxide
@@ -87,21 +96,12 @@
       ])
       ++ (with unstable; [
         # nixos-unstable. Move a package here to get the unstable version instead of 26.11.
-        neovim
         nushell
-        carapace # unstable to match nushell: 26.05's carapace emits a completer nushell deprecated
         nufmt # unstable: 26.05 has a March snapshot that drops comments and is not idempotent
-        lazygit
-        zellij
         opencode
         codex
         claude-code
-        chromium
-        google-chrome
-        cava
         qbittorrent
-        vesktop
-        lutris
       ]);
   };
 
