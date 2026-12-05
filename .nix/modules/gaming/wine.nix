@@ -46,4 +46,22 @@
       "/home/raf/Desktop"
     ];
   };
+
+  # One set of saves for all prefixes (~/.wine, Hydra's, Steam's): link each new prefix's save folders to
+  # ~/.local/share/wine-saves as soon as its folder appears, and every prefix at login.
+  systemd.user.services.wine-shared-saves = {
+    description = "Point every Wine prefix's save folders at ~/.local/share/wine-saves";
+    wantedBy = [ "default.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${unstable.nushell}/bin/nu -n ${./wine-shared-saves.nu}";
+    };
+  };
+  systemd.user.paths.wine-shared-saves = {
+    wantedBy = [ "default.target" ];
+    pathConfig.PathChanged = [
+      "/home/raf/.config/hydralauncher/wine-prefixes"
+      "/home/raf/.local/share/Steam/steamapps/compatdata"
+    ];
+  };
 }
