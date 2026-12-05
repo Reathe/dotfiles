@@ -99,7 +99,7 @@ the startup link targets `mise which <kanataExe>`.
 
 ### Nix layout
 
-`flake.nix` pins both `nixpkgs` (stable, currently `nixos-26.05`) and `nixpkgs-unstable`, and passes
+`flake.nix` pins both `nixpkgs` (stable, currently `nixos-26.11`) and `nixpkgs-unstable`, and passes
 `unstable` through `specialArgs` — so a package can be moved between the stable and unstable blocks in
 `.nix/modules/raf-user.nix` without touching the flake. Hosts live in `.nix/hosts/<host>/default.nix`
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in

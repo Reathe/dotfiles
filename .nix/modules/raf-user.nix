@@ -37,7 +37,7 @@
     ];
     packages =
       (with pkgs; [
-        # NixOS 26.05 (stable). Move a package to the unstable block below to use nixos-unstable instead.
+        # NixOS 26.11 (stable). Move a package to the unstable block below to use nixos-unstable instead.
         git
         ghostty
         zoxide
@@ -86,7 +86,7 @@
         nvtopPackages.nvidia
       ])
       ++ (with unstable; [
-        # nixos-unstable. Move a package here to get the unstable version instead of 26.05.
+        # nixos-unstable. Move a package here to get the unstable version instead of 26.11.
         neovim
         nushell
         carapace # unstable to match nushell: 26.05's carapace emits a completer nushell deprecated
