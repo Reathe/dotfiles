@@ -9,6 +9,10 @@ let
   inherit (unstable) appimageTools;
 in
 {
+  # its built-in torrent downloader listens on 5881; peers can't connect in without this
+  networking.firewall.allowedTCPPorts = [ 5881 ];
+  networking.firewall.allowedUDPPorts = [ 5881 ];
+
   users.users.raf.packages = [
     (unstable.hydralauncher.override {
       appimageTools = appimageTools // {

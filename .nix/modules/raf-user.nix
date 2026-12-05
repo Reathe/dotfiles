@@ -21,6 +21,10 @@
     ./media/jelly.nix
   ];
 
+  # qBittorrent's listen port (Options > Connection): the router forwards it, the firewall must let peers in too
+  networking.firewall.allowedTCPPorts = [ 18122 ];
+  networking.firewall.allowedUDPPorts = [ 18122 ];
+
   # Define a user account. Don't forget to set a password with `passwd`.
   users.users.raf = {
     isNormalUser = true;
