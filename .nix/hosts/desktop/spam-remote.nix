@@ -17,6 +17,8 @@
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
+      # skipped, not failed, while tailscale is disconnected (tray/`tailscale down`): it would loop and fail every switch
+      ExecCondition = "${config.services.tailscale.package}/bin/tailscale status --peers=false";
       ExecStart = "${config.services.tailscale.package}/bin/tailscale serve --bg --https=443 http://127.0.0.1:8790";
       Restart = "on-failure"; # tailscaled may not be up yet
       RestartSec = 10;
