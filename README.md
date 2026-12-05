@@ -93,7 +93,7 @@ sudo nixos-rebuild switch --flake ~/.local/share/chezmoi#nixos
 ├── flake.nix, flake.lock     # NixOS flake (nixpkgs stable + unstable)
 ├── .nix/
 │   ├── hosts/<host>/         # Per-machine NixOS config + hardware, and its own programs (sunshine.nix, waydroid.nix, …)
-│   └── modules/              # Shared system (common.nix) and user (raf-user.nix) modules, and programs it imports (dms.nix, wine.nix, …)
+│   └── modules/              # Shared system (common.nix) and user (raf-user.nix) modules, and programs it imports by theme (desktop/, gaming/, …)
 ├── dot_config/               # → ~/.config (nvim, nushell, zellij, jj, niri, wezterm, ghostty, mise tool list, …)
 ├── dot_ssh/                  # → ~/.ssh (keys rendered from Bitwarden)
 ├── AppData/                  # Windows-only targets

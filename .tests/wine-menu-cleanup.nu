@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 # vim: ft=nu:
-# Checks .nix/modules/wine-menu-cleanup.nu on a made-up home and Wine prefix: launcher entries and Desktop shortcuts
+# Checks .nix/modules/gaming/wine-menu-cleanup.nu on a made-up home and Wine prefix: launcher entries and Desktop shortcuts
 # whose .lnk is gone are deleted, with their emptied folder and old unused icons; everything else is left as is.
 # Run it after touching the script:
 #   nu .tests/wine-menu-cleanup.nu    prints "ok", or stops at the first wrong case
@@ -56,7 +56,7 @@ for icon in [
 ] { touch ($icons | path join $"($icon).png") }
 ^touch -d '1 hour ago' ...(glob $"($icons)/*.png")
 touch ($icons | path join FFFF_New.0.png)
-^nu -n ($repo | path join .nix/modules/wine-menu-cleanup.nu) --home $home
+^nu -n ($repo | path join .nix/modules/gaming/wine-menu-cleanup.nu) --home $home
 def check [ok: bool, what: string] {
   if not $ok {
     error make --unspanned {msg: $"wine-menu-cleanup: ($what)"}

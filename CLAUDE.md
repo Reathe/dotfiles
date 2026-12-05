@@ -105,7 +105,8 @@ the startup link targets `mise which <kanataExe>`.
 and import the shared `.nix/modules/{common,raf-user}.nix`. User-level packages belong in
 `raf-user.nix`; system-level settings in `common.nix` or the host file. A program whose setup outgrows a
 few lines (a service, an override, a helper script) gets its own module file, as `windows-vm.nix` does:
-`.nix/modules/<prog>.nix`, imported by `raf-user.nix` (dms, hydralauncher, kanata, niri, roblox, spicetify, steam, tailscale, voxtype, wine), or for one
+`.nix/modules/<theme>/<prog>.nix`, imported by `raf-user.nix`: `desktop/` (dms, kanata, niri, voxtype), `gaming/`
+(hydralauncher, roblox, steam, wine), `media/` (jelly, spicetify), `network/` (tailscale); or for one
 machine's hardware `.nix/hosts/<host>/<prog>.nix`, imported by its `default.nix` (boot, nvidia, ollama, sunshine,
 waydroid, windows-vm). Such a module also sets whatever it relies on (roblox.nix enables flatpak, voxtype.nix adds the
 `input` group), even when another file sets it too: the definitions merge, and removing that other line must not break
@@ -142,7 +143,7 @@ a symlink to `<sourceDir>/dot_config/.nvim`, so files nvim creates, deletes or r
 
 `.chezmoitemplates/kanata.kbd` is the single keyboard layout, pulled in by
 `dot_config/kanata/kanata.kbd.tmpl` and `AppData/Roaming/kanata/kanata.kbd.tmpl` via
-`{{ template "kanata.kbd" }}`, and referenced directly as `configFile` by the NixOS kanata service (`.nix/modules/kanata.nix`).
+`{{ template "kanata.kbd" }}`, and referenced directly as `configFile` by the NixOS kanata service (`.nix/modules/desktop/kanata.nix`).
 Edit the shared fragment, not the per-OS wrappers.
 
 ### Secrets

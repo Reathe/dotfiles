@@ -5,19 +5,20 @@
   ...
 }:
 {
-  # Programs whose setup outgrew a line or two
+  # Programs whose setup outgrew a line or two, in .nix/modules/<theme>/. Not sorted: this order sets the system
+  # package list's, and so which package wins a file both install
   imports = [
-    ./dms.nix
-    ./hydralauncher.nix
-    ./kanata.nix
-    ./niri.nix
-    ./roblox.nix
-    ./spicetify.nix
-    ./steam.nix
-    ./tailscale.nix
-    ./voxtype.nix
-    ./wine.nix
-    ./jelly.nix
+    ./desktop/dms.nix
+    ./gaming/hydralauncher.nix
+    ./desktop/kanata.nix
+    ./desktop/niri.nix
+    ./gaming/roblox.nix
+    ./media/spicetify.nix
+    ./gaming/steam.nix
+    ./network/tailscale.nix
+    ./desktop/voxtype.nix
+    ./gaming/wine.nix
+    ./media/jelly.nix
   ];
 
   # Define a user account. Don't forget to set a password with `passwd`.

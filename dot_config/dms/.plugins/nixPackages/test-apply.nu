@@ -8,8 +8,8 @@
 let script = $env.FILE_PWD | path expand | path join nixpkg.nu
 let repo = $script | path dirname --num-levels 5
 let tmp = mktemp -d
-mkdir ($tmp | path join src/.nix/modules) ($tmp | path join bin)
-cp ...(glob ($repo | path join .nix/modules/*.nix)) ($tmp | path join src/.nix/modules/)
+mkdir ($tmp | path join src/.nix) ($tmp | path join bin)
+cp -r ($repo | path join .nix/modules) ($tmp | path join src/.nix/)
 cp ($repo | path join flake.nix) ($repo | path join flake.lock) ($tmp | path join src/)
 # the fake sudo exits FAKE_RC; with FAKE_EDIT it also appends to that file mid-"rebuild", like an nvim save would;
 # FAKE_LOG records its calls
@@ -158,7 +158,7 @@ let edit = {|attr|
 
 let r = do $edit $stable.0
 check (($r.stdout | str trim) == $"+(do $line_of $file $stable.0) +normal! zz ($file)") $"edit ($stable.0) opens its line: ($r.stdout)"
-let steam_nix = $tmp | path join src/.nix/modules/steam.nix
+let steam_nix = $tmp | path join src/.nix/modules/gaming/steam.nix
 let r = do $edit steam
 check (($r.stdout | str trim) == $"+(do $line_of $steam_nix 'steam = {') +normal! zz ($steam_nix)") $"edit steam opens programs.steam: ($r.stdout)"
 let r = do $edit no-such-package
