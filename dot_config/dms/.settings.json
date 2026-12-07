@@ -206,9 +206,9 @@
       "cursorHideTimeout": 0
     }
   },
-  "acMonitorTimeout": 300,
-  "acLockTimeout": 300,
-  "acSuspendTimeout": 1800,
+  "acMonitorTimeout": 120,
+  "acLockTimeout": 0,
+  "acSuspendTimeout": 0,
   "lockBeforeSuspend": true,
   "terminalsAlwaysDark": true,
   "muxType": "zellij",
@@ -546,7 +546,7 @@
       "launcherLogoContrast": 1,
       "maxVisibleApps": 0,
       "maxVisibleRunningApps": 0,
-      "showOverflowBadge": true,
+      "showOverflowBadge": false,
       "showTrash": false,
       "trashFileManager": "default",
       "trashCustomCommand": "",
@@ -564,7 +564,8 @@
         {
           "id": "dock_apps",
           "widgetId": "appsDock",
-          "enabled": true
+          "enabled": true,
+          "runningAppsCurrentWorkspace": false
         },
         {
           "id": "dock_trash",
@@ -762,5 +763,38 @@
   "lockScreenShowPowerActions": true,
   "displaySnapToEdge": true,
   "calendarBackend": "auto",
-  "spotlightBarShowModeChips": true
+  "spotlightBarShowModeChips": true,
+  "osdPosition": 5,
+  "dashTabs": [
+    {
+      "id": "overview",
+      "enabled": true
+    },
+    {
+      "id": "media",
+      "enabled": true
+    },
+    {
+      "id": "wallpaper",
+      "enabled": true
+    },
+    {
+      "id": "weather",
+      "enabled": true
+    },
+    {
+      "id": "wellbeing",
+      "enabled": true
+    },
+    {
+      "id": "notifications",
+      "enabled": false
+    },
+    {
+      "id": "settings",
+      "enabled": false
+    }
+  ],
+  "powerMenuFirmwareSetup": false,
+  "acPostLockMonitorTimeout": 0
 }
