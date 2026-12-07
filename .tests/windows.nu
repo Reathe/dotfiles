@@ -363,6 +363,8 @@ def "main open" [] {
     /cert:ignore
     +dynamic-resolution
     +clipboard
+    -grab-keyboard # keep niri's shortcuts (and so a way out of fullscreen); Windows then never sees the Win key
+    -grab-mouse
   ]
   # SDL picks X11 by default, and through XWayland niri opened the window floating at 1024x768
   with-env {SDL_VIDEO_DRIVER: wayland} { $args | str join "\n" | ^sdl-freerdp /args-from:stdin }
