@@ -14,7 +14,7 @@ use notify_rust::{Notification, Timeout};
 
 const CONTAINER: &str = "omarchy-windows";
 const VM: &str = "/home/raf/.local/share/chezmoi/.tests/windows.nu";
-const ICON: &str = "distributor-logo-windows";
+const ICON: &str = "/run/current-system/sw/share/icons/Papirus/48x48/apps/distributor-logo-windows.svg"; // Papirus is installed (raf-user.nix) but is not the active theme
 
 enum Event {
     Running(bool),

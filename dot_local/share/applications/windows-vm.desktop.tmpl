@@ -10,8 +10,8 @@ Icon=windows
 {{- else }}
 # The same VM as on Omarchy, from Omarchy's home mounted at /mnt/omarchy
 Exec=nu {{ .chezmoi.sourceDir }}/.tests/windows.nu open
-# Papirus's Windows logo (the tray icon uses it too); no theme here has "windows"
-Icon=distributor-logo-windows
+# Papirus's Windows logo (the GTK theme, breeze-dark, lacks it); the tray icon uses it too
+Icon=/run/current-system/sw/share/icons/Papirus/48x48/apps/distributor-logo-windows.svg
 {{- end }}
 Terminal=false
 Type=Application
