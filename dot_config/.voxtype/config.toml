@@ -68,6 +68,8 @@ mode = "local"
 flash_attention = true
 on_demand_loading = false
 gpu_isolation = false
+# Vulkan device index: the RTX 3060 is 1 since 26.11 (the Ryzen iGPU is 0 and takes ~14s per phrase)
+gpu_device = 1
 
 # Number of CPU threads for inference (omit for auto-detection)
 # threads = 4
