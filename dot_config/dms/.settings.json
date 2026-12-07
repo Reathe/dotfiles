@@ -10,7 +10,7 @@
       }
     }
   },
-  "matugenSourceMode": "value",
+  "matugenSourceMode": "saturation",
   "matugenTargetMonitor": "DP-6",
   "widgetBackgroundColor": "sth",
   "niriLayoutGapsOverride": 8,
@@ -243,7 +243,8 @@
           "enabled": true,
           "launcherLogoMode": "os",
           "launcherLogoBrightness": 1,
-          "launcherLogoContrast": 2
+          "launcherLogoContrast": 2,
+          "launcherLogoColorOverride": ""
         },
         {
           "id": "workspaceSwitcher",
@@ -796,5 +797,10 @@
     }
   ],
   "powerMenuFirmwareSetup": false,
-  "acPostLockMonitorTimeout": 0
+  "acPostLockMonitorTimeout": 0,
+  "wellbeingAppLimits": {},
+  "matugenScheme": "scheme-tonal-spot",
+  "matugenSpec": "dms",
+  "matugenContrast": 0,
+  "generateThemeAtStartup": true
 }
