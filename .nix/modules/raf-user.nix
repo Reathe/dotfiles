@@ -108,6 +108,13 @@
   programs = {
     nh = {
       enable = true;
+      # its nushell completer uses the `{|spans|}` input nushell 0.117 deprecates; --replace-fail flags when to drop this
+      package = pkgs.nh.overrideAttrs (old: {
+        postInstall = old.postInstall + ''
+          substituteInPlace $out/share/nushell/vendor/autoload/nh.nu \
+            --replace-fail '{|spans|' '{|place| let spans = $place.command'
+        '';
+      });
       flake = "/home/raf/.local/share/chezmoi"; # NH_FLAKE, so `nh os switch` needs no path
       clean = {
         enable = true; # replaces nix.gc
