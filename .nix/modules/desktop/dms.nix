@@ -9,8 +9,8 @@
   programs.dux-shell = {
     enable = true;
     # Two `dms open` picker bugs left .exe files with no app to pick:
-    # - it types files by Go's built-in table, where .exe is application/octet-stream, which no app claims:
-    #   ask the freedesktop database for those instead
+    # - it types files by Go's table (mailcap's, in nixpkgs), where .exe is application/octet-stream, which no app
+    #   claims, and .msi, .bat and .lnk are missing: ask the freedesktop database for those instead
     # - it hides every NoDisplay handler but the shell's own, Wine's among them: list them all
     # If upstream changes either spot, --replace-fail stops the build; a fix made elsewhere would leave the patch
     # applying silently, so a new version warns until checked: drop the override, or bump 2.1.2.
@@ -22,7 +22,7 @@
             postPatch = (old.postPatch or "") + ''
               substituteInPlace cmd/dms/commands_open.go \
                 --replace-fail '"net/url"' '"net/url"; "os/exec"' \
-                --replace-fail 'return mime.TypeByExtension(ext)' 'if t := mime.TypeByExtension(ext); t != "application/octet-stream" { return t }; out, _ := exec.Command("${pkgs.xdg-utils}/bin/xdg-mime", "query", "filetype", path).Output(); return strings.TrimSpace(string(out))'
+                --replace-fail 'return mime.TypeByExtension(ext)' 'if t := mime.TypeByExtension(ext); t != "" && t != "application/octet-stream" { return t }; out, _ := exec.Command("${pkgs.xdg-utils}/bin/xdg-mime", "query", "filetype", path).Output(); return strings.TrimSpace(string(out))'
               chmod u+w ../quickshell/Modals/AppPickerModal.qml
               substituteInPlace ../quickshell/Modals/AppPickerModal.qml \
                 --replace-fail '!normId.startsWith("dev.duxlabs.shell.") || listedIds' 'listedIds'
