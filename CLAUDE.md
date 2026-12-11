@@ -123,7 +123,7 @@ both a `templates` entry and an `MKPROJ_INIT` line.
 Platform differences are expressed in three places — check all three when adding a config:
 
 - `.chezmoiignore` (templated) decides which _files_ exist per OS/distro, e.g. `.config/kanata` is
-  ignored on NixOS (kanata is configured by the NixOS module instead), `.config/opencode` on non-NixOS.
+  ignored on NixOS (kanata is configured by the NixOS module instead), `.config/television` on non-NixOS.
 - Inline `{{ if eq .chezmoi.os "windows" }}` blocks inside `*.tmpl` files.
 - Separate `run_*_windows*` / `run_*_linux*` scripts.
 

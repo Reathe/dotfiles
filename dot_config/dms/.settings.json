@@ -802,5 +802,6 @@
   "matugenScheme": "scheme-tonal-spot",
   "matugenSpec": "dms",
   "matugenContrast": 0,
-  "generateThemeAtStartup": true
+  "generateThemeAtStartup": true,
+  "matugenTemplateFirefox": true
 }

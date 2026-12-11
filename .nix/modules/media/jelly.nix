@@ -1,7 +1,5 @@
-{ config, pkgs, ... }:
-
 let
-  mediaUser = "raf"; # Replace with your actual username
+  mediaUser = "raf";
   mediaDir = "/srv/media";
 in
 {

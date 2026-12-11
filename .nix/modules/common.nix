@@ -32,9 +32,6 @@ _: {
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = [ ];
   # link packages' nushell completions (e.g. nh's) into the profiles nushell autoloads from
   environment.pathsToLink = [ "/share/nushell" ];
 

@@ -43,7 +43,6 @@
         lazygit
         zellij
         cava
-        lutris
         chromium
         google-chrome
         vesktop
@@ -84,8 +83,6 @@
         anydesk
         piper
         proton-vpn
-        open-webui
-        lmstudio
         libreoffice
         yazi
         jellyfin-desktop
@@ -152,7 +149,6 @@
       (with pkgs; [
         uv
         papirus-icon-theme
-        inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
       ])
       ++ (with unstable; [ ]);
 

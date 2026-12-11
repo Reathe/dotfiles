@@ -25,7 +25,6 @@ AppData*
 result
 {{ else }}
 {{- /* Ignore on non-NixOS Linux */}}
-.config/opencode
 .config/television
 .config/dms/plugins/nixPackages
 {{ end -}}
