@@ -56,6 +56,19 @@
   programs.dux-files = {
     enable = true;
     portal.enable = true;
+    # Upstream opens an executable .desktop file with an app (whatever "Open with" last used, nvim) and only runs it
+    # from "Trust and run" on a non-executable one: run it. Same version guard as dux-shell above.
+    package =
+      pkgs.lib.warnIf (pkgs.dux-files.version != "2.1.2")
+        "dux-files ${pkgs.dux-files.version}: check whether the .desktop launch patch in dms.nix is still needed, then bump 2.1.2 there"
+        (
+          pkgs.dux-files.overrideAttrs (old: {
+            postPatch = old.postPatch + ''
+              substituteInPlace core/internal/shellembed/dist/Modules/FileOpenFlow.qml \
+                --replace-fail 'if (canRun && FilesFormat.isRunnable(' 'if (canRun && entry.isExecutable && entry.mime === "application/x-desktop") { AppsService.run(entry.path, response => flow.reportError(response)); return; } if (canRun && FilesFormat.isRunnable('
+            '';
+          })
+        );
   };
   programs.niri.useNautilus = false; # on by default, it keeps Nautilus around for the GNOME portal's picker
   # without Nautilus, niri's module picks the GTK one
