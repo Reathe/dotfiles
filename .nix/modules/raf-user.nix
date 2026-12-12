@@ -103,6 +103,7 @@
   };
 
   programs = {
+    ssh.startAgent = true; # prompts for the key's passphrase in the terminal
     nh = {
       enable = true;
       # its nushell completer uses the `{|spans|}` input nushell 0.117 deprecates; --replace-fail flags when to drop this
@@ -136,6 +137,7 @@
   services = {
     ratbagd.enable = true; # for logitech mouse
     gnome.gnome-keyring.enable = true; # secret service
+    gnome.gcr-ssh-agent.enable = false; # its ssh-add spins on the passphrased key with no prompter; programs.ssh.startAgent instead
     # nix-flatpak (flake.nix) installs services.flatpak.packages from Flathub at activation (Sober: roblox.nix)
     flatpak = {
       enable = true;
