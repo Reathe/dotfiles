@@ -1,11 +1,29 @@
 # The NVIDIA card (Ampere): niri renders on it, Sunshine and Ollama use it; plus the cache for its CUDA builds
-_: {
+{ config, pkgs, ... }:
+{
   services.xserver.videoDrivers = [ "nvidia" ]; # Required for NVIDIA kernel modules
 
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;
     open = true; # NVIDIA's recommendation from Turing on; this card is Ampere. Older generations in the boot menu.
+    # 620 corrupts its own mapping table when a GPU mapping fails, and the whole desktop freezes (Proton games, larp).
+    # Drop this once NVIDIA ships the fix: the patch then stops applying and the build says so.
+    package =
+      let
+        nvidia = config.boot.kernelPackages.nvidiaPackages.stable;
+      in
+      nvidia
+      // {
+        open = nvidia.open.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            (pkgs.fetchpatch {
+              url = "https://github.com/NVIDIA/open-gpu-kernel-modules/commit/4e49e2a954817b8a76e1a9cc866f260ea0f93351.patch"; # PR 1542
+              hash = "sha256-5HeFfKCfeKMgEkTRVLTlBgV8tRmqcCgykJDeeyIU3xg=";
+            })
+          ];
+        });
+      };
   };
   hardware.graphics.enable = true; # the driver's OpenGL/Vulkan libraries
   # niri never returns freed VRAM to the driver (~1 GiB instead of ~100 MiB). The driver's own
