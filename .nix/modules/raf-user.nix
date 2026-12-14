@@ -90,6 +90,7 @@
         wl-clipboard
         btop-cuda
         nvtopPackages.nvidia
+        bitwarden-desktop
       ])
       ++ (with unstable; [
         # nixos-unstable. Move a package here to get the unstable version instead of 26.11.
