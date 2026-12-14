@@ -75,6 +75,8 @@
       "nofail"
     ];
   };
+  # file managers too: mount.ntfs is ntfs-3g (udisks tries ntfs3 first by default)
+  services.udisks2.settings."mount_options.conf".defaults.ntfs_drivers = "ntfs";
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
