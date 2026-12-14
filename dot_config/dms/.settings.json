@@ -797,6 +797,18 @@
     }
   ],
   "powerMenuFirmwareSetup": false,
+  "customPowerButtons": [
+    {
+      "icon": "window",
+      "label": "Reboot to Windows",
+      "command": "systemctl reboot --boot-loader-entry=revios.conf"
+    },
+    {
+      "icon": "terminal",
+      "label": "Reboot to Omarchy",
+      "command": "systemctl reboot --boot-loader-entry=omarchy.conf"
+    }
+  ],
   "acPostLockMonitorTimeout": 0,
   "wellbeingAppLimits": {},
   "matugenScheme": "scheme-tonal-spot",
