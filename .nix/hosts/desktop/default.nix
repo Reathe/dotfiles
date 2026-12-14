@@ -62,6 +62,20 @@
   services.printing.enable = true;
 
   services.udisks2.enable = true;
+
+  # NTFS drive "Crucial P2", through ntfs-3g: the kernel's ntfs3 fails to load its $BadClus,
+  # then marks the volume dirty.
+  boot.supportedFilesystems = [ "ntfs" ];
+  fileSystems."/mnt/crucial" = {
+    device = "/dev/disk/by-partuuid/5bdc5a40-839c-427d-a047-63d05725f5ba";
+    fsType = "ntfs-3g";
+    options = [
+      "rw"
+      "uid=1000"
+      "nofail"
+    ];
+  };
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
