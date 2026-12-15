@@ -75,6 +75,24 @@
       "nofail"
     ];
   };
+  # Windows' C:, at a fixed place for the link below
+  fileSystems."/mnt/windows" = {
+    device = "/dev/disk/by-uuid/4C5E92005E91E34E";
+    fsType = "ntfs-3g";
+    options = [
+      "rw"
+      "uid=1000"
+      "nofail"
+    ];
+  };
+  # Windows links on D: (crucial) that point into C:, such as the launcher's shared GTA saves, show up here as
+  # .NTFS-3G/C:/...; ntfs-3g's way to follow them is a link of that name to where C: is mounted.
+  systemd.services.crucial-drive-c = {
+    wantedBy = [ "multi-user.target" ];
+    unitConfig.RequiresMountsFor = "/mnt/crucial";
+    serviceConfig.Type = "oneshot";
+    script = "mkdir -p /mnt/crucial/.NTFS-3G && ln -sfn /mnt/windows '/mnt/crucial/.NTFS-3G/C:'";
+  };
   # file managers too: mount.ntfs is ntfs-3g (udisks tries ntfs3 first by default)
   services.udisks2.settings."mount_options.conf".defaults.ntfs_drivers = "ntfs";
 
