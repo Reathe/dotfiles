@@ -1,0 +1,10 @@
+// zellij's own default layout, named so start-zellij.nu can pass it: sessions get main.swap.kdl only with a named layout.
+layout {
+    pane size=1 borderless=true {
+        plugin location="tab-bar"
+    }
+    pane
+    pane size=1 borderless=true {
+        plugin location="status-bar"
+    }
+}

@@ -1,7 +1,11 @@
+// "enlarged" after each ToggleFloatingPanes: always 90% of the window, also in a restored session, which keeps the
+// size its pane was saved with. layouts/main.swap.kdl centers it; a session without that layout has the built-in one,
+// the same size but at the top.
+// ApplyFloatingSwapLayout needs zellij 0.46: an older one rejects this whole file.
 keybinds clear-defaults=true {
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
-        bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt f" { ToggleFloatingPanes; ApplyFloatingSwapLayout "enlarged"; }
     }
     pane {
         bind "left" { MoveFocus "left"; }
@@ -22,7 +26,7 @@ keybinds clear-defaults=true {
         bind "Ctrl p" { SwitchToMode "normal"; }
         bind "r" { NewPane "right"; SwitchToMode "normal"; }
         bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
-        bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "w" { ToggleFloatingPanes; ApplyFloatingSwapLayout "enlarged"; SwitchToMode "normal"; }
         bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
     }
     tab {
@@ -151,7 +155,7 @@ keybinds clear-defaults=true {
         bind "Alt =" { Resize "Increase"; }
         bind "Alt [" { PreviousSwapLayout; }
         bind "Alt ]" { NextSwapLayout; }
-        bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt f" { ToggleFloatingPanes; ApplyFloatingSwapLayout "enlarged"; }
         bind "Ctrl g" { SwitchToMode "locked"; }
         bind "Alt h" { MoveFocusOrTab "left"; }
         bind "Alt i" { MoveTab "left"; }

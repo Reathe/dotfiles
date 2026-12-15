@@ -226,7 +226,9 @@ def zj-fix-layout [lines: list<string>] {
     $out = ($out | append $l)
   }
   if $in_tab { $out = ($out | append $block) }
-  $out
+  # A session keeps the swap layouts it was made with: center the floating pane in the ones older than
+  # zellij/layouts/main.swap.kdl too (the first pane of "enlarged", 5 lines above its y)
+  $out | str join "\n" | str replace --regex '(?m)(name="enlarged" \{\n(?:.*\n){5} +y) 1$' '${1} "7%"' | lines
 }
 
 # Repair every serialized zellij session that lost its terminal panes.

@@ -49,6 +49,22 @@ layout {
             plugin location="zellij:status-bar"
         }
     }
+    swap_floating_layout name="enlarged" {
+        floating_panes max_panes=10 {
+            pane {
+                height "90%"
+                width "90%"
+                x "5%"
+                y "7%"
+            }
+            pane {
+                height "90%"
+                width "90%"
+                x "5%"
+                y 1
+            }
+        }
+    }
     swap_tiled_layout name="vertical" {
         tab max_panes=5 {
             pane size=1 borderless=true {

@@ -17,7 +17,9 @@ try { zellij --layout welcome attach --create-background welcome o+e> (null-devi
 # yazi runs here and the session comes back when it quits
 mut session = "welcome"
 loop {
-  zellij attach $session
+  # Both options, or sessions made on the welcome screen ignore the layout. Not in config.kdl: zellij doesn't expand ~
+  # there, and won't start when the layout is missing
+  zellij attach $session options --layout-dir ($nu.home-dir | path join .config zellij layouts) --default-layout main
   if not ($YAZI_REQUEST | path exists) { break }
   let request = open $YAZI_REQUEST
   rm $YAZI_REQUEST

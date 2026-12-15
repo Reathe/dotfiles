@@ -23,7 +23,7 @@ let healthy = $dir | path join healthy.kdl
 let broken = $dir | path join broken.kdl
 let fixed = $dir | path join broken.fixed.kdl
 check ((fix $commands $healthy) == (open --raw $healthy | lines)) "a healthy layout is left as is"
-check ((fix $commands $broken) == (open --raw $fixed | lines)) "Tab #2 gets a terminal pane back; Tab #3 and Sessions are left as is"
+check ((fix $commands $broken) == (open --raw $fixed | lines)) "Tab #2 gets a terminal pane back; Tab #3 and Sessions are left as is; the enlarged floating pane is centered"
 check ((fix $commands $fixed) == (open --raw $fixed | lines)) "a repaired layout is left as is"
 
 rm $commands

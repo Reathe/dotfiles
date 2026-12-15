@@ -33,6 +33,7 @@ result
 .config/jj
 .config/zellij/*
 !.config/zellij/plugins
+!.config/zellij/layouts
 .config/ghostty
 .config/kanata*
 .config/systemd
