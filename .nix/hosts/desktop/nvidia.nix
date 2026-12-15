@@ -26,6 +26,7 @@
       };
   };
   hardware.graphics.enable = true; # the driver's OpenGL/Vulkan libraries
+  services.lact.enable = true; # overclock, power limit and fan curve, like Afterburner: the `lact` GUI and its daemon
   # niri never returns freed VRAM to the driver (~1 GiB instead of ~100 MiB). The driver's own
   # profiles fix this for other compositors but not niri; this is the fix from niri's wiki (Nvidia).
   environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".text =
