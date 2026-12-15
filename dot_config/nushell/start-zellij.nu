@@ -8,25 +8,35 @@ use custom-commands.nu ["zellij repair-sessions" YAZI_REQUEST]
 use std/util null-device
 
 zellij repair-sessions
-# The welcome screen is created apart: a client started with --layout gives that layout to every session it later
-# creates without one (Enter twice on the welcome screen), which then opens the welcome screen again.
-# It fails when another window already shows it; that one is attached to as well. No pipe for its output: on Windows
-# the background server inherits it and never closes it, so reading it to the end (complete) never returns.
-try { zellij --layout welcome attach --create-background welcome o+e> (null-device) }
-# Ghostty shows real images, but not through zellij: y (custom-commands.nu) leaves a request and ends this client, so
-# yazi runs here and the session comes back when it quits
-mut session = "welcome"
-loop {
-  # Both options, or sessions made on the welcome screen ignore the layout. Not in config.kdl: zellij doesn't expand ~
-  # there, and won't start when the layout is missing
-  zellij attach $session options --layout-dir ($nu.home-dir | path join .config zellij layouts) --default-layout main
-  if not ($YAZI_REQUEST | path exists) { break }
-  let request = open $YAZI_REQUEST
-  rm $YAZI_REQUEST
-  $session = $request.session
-  try {
-    cd $request.cwd
-    ^yazi ...$request.args --cwd-file $request.tmp
+# The tray icon: one for all windows. setsid: it outlives this terminal
+if $nu.os-info.name == "linux" and (^pgrep --full '^\S*zellij (--config \S+ )?terminal' | complete).exit_code != 0 {
+  try { ^setsid --fork nu ~/.config/nushell/zellij-tray.nu o+e> (null-device) }
+}
+
+# zellij-tray.nu passes the session picked in the tray
+def main [first: string = "welcome"] {
+  # The welcome screen is created apart: a client started with --layout gives that layout to every session it later
+  # creates without one (Enter twice on the welcome screen), which then opens the welcome screen again.
+  # It fails when another window already shows it; that one is attached to as well. No pipe for its output: on Windows
+  # the background server inherits it and never closes it, so reading it to the end (complete) never returns.
+  if $first == "welcome" {
+    try { zellij --layout welcome attach --create-background welcome o+e> (null-device) }
   }
-  touch $"($request.tmp).done"
+  # Ghostty shows real images, but not through zellij: y (custom-commands.nu) leaves a request and ends this client, so
+  # yazi runs here and the session comes back when it quits
+  mut session = $first
+  loop {
+    # Both options, or sessions made on the welcome screen ignore the layout. Not in config.kdl: zellij doesn't expand
+    # ~ there, and won't start when the layout is missing
+    zellij attach $session options --layout-dir ($nu.home-dir | path join .config zellij layouts) --default-layout main
+    if not ($YAZI_REQUEST | path exists) { break }
+    let request = open $YAZI_REQUEST
+    rm $YAZI_REQUEST
+    $session = $request.session
+    try {
+      cd $request.cwd
+      ^yazi ...$request.args --cwd-file $request.tmp
+    }
+    touch $"($request.tmp).done"
+  }
 }

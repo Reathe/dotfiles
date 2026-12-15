@@ -9,6 +9,10 @@ flake.lock
 .local/share/applications/windows-vm.desktop
 .claude/skills/windows-vm
 {{- end }}
+{{- if not (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.name "NixOS")) }}
+{{- /* Ignore outside NixOS */}}
+.local/share/applications/dev.zellij.Zellij.desktop
+{{- end }}
 {{- if ne .chezmoi.os "windows" }}
 {{- /* Ignore on non-Windows (Linux/NixOS) */}}
 AppData*

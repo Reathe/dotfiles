@@ -168,6 +168,7 @@ For the same reason a new token can't come from the env: `chezmoi init --prompt`
   `dot_config/nushell/add_alias.nu.tmpl`, functions in `custom-commands.nu.tmpl`.
 - Terminals (ghostty, Windows Terminal, WezTerm) run `dot_config/nushell/start-zellij.nu`, which repairs dead
   sessions and runs zellij with the layout in `dot_config/zellij/layouts/`, whose panes run nu. config.nu starts no zellij, so plain `nu` stays a plain shell.
+  On Linux it also starts `zellij-tray.nu`: zellij's tray icon, whose sessions niri hands over to ghostty.
 - `y` (yazi) under ghostty leaves zellij for as long as yazi runs, since zellij can't pass ghostty real images: it ends
   the window's zellij client, and `start-zellij.nu` runs yazi there, then reattaches.
 - Neovim is a LazyVim setup: config in `dot_config/.nvim/lua/config/`, plugin specs one file per concern

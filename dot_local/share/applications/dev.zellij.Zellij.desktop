@@ -1,0 +1,21 @@
+[Desktop Entry]
+Name=Zellij
+GenericName=Terminal Workspace
+Comment=Manage Your Terminal Applications
+# Replaces the package's entry, which opens zellij's own terminal: ghostty runs start-zellij.nu, which adds the tray icon
+Exec=ghostty
+TryExec=zellij
+Icon=dev.zellij.Zellij
+Terminal=false
+Type=Application
+Categories=System;
+Keywords=terminal;multiplexer;shell;workspace;
+Actions=inbox;sessions;
+
+[Desktop Action inbox]
+Name=Show Inbox
+Exec=zellij terminal --inbox
+
+[Desktop Action sessions]
+Name=Show Sessions
+Exec=zellij terminal --sessions
