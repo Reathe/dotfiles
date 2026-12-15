@@ -68,8 +68,9 @@ mode = "local"
 flash_attention = true
 on_demand_loading = false
 gpu_isolation = false
-# Vulkan device index: the RTX 3060 is 1 since 26.11 (the Ryzen iGPU is 0 and takes ~14s per phrase)
-gpu_device = 1
+# Vulkan device index: the RTX 3060 is 0, the Ryzen iGPU 1 (~14s per phrase). The order has flipped before: if dictation
+# gets slow, check the "ggml_vulkan: 0 =" line in `journalctl --user -u voxtype`
+gpu_device = 0
 
 # Number of CPU threads for inference (omit for auto-detection)
 # threads = 4
@@ -146,6 +147,11 @@ opacity = 0.95
 waveform_window_secs = 3.0
 peak_decay_db_per_sec = 6.0
 waveform_gain = 10.0
+
+[parakeet]
+# unused (engine is whisper), but without a model voxtype rejects the section and its warning breaks the DMS widget
+model = "parakeet-tdt-0.6b-v3"
+streaming = false
 
 # [text]
 # Text processing options (word replacements, spoken punctuation)
