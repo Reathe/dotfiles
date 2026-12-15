@@ -238,7 +238,7 @@ window-rule {
 window-rule {
     match app-id=r#"^dev\.voxtype\.configure$"#
     open-floating true
-    default-column-width { fixed 1000; }
+    default-column-width { fixed 1300; }
     default-window-height { fixed 700; }
 }
 // package details and installs, opened from the DMS launcher's nixPackages plugin
