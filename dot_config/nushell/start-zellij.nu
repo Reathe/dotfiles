@@ -8,9 +8,10 @@ use custom-commands.nu ["zellij repair-sessions" YAZI_REQUEST]
 use std/util null-device
 
 zellij repair-sessions
-# The tray icon: one for all windows. setsid: it outlives this terminal
+# The tray icon: one for all windows. setsid: it outlives this terminal. "" as stdin, not this terminal: zellij's app
+# would read it too, and the window stayed blank until reopened
 if $nu.os-info.name == "linux" and (^pgrep --full '^\S*zellij (--config \S+ )?terminal' | complete).exit_code != 0 {
-  try { ^setsid --fork nu ~/.config/nushell/zellij-tray.nu o+e> (null-device) }
+  try { "" | ^setsid --fork nu ~/.config/nushell/zellij-tray.nu o+e> (null-device) }
 }
 
 # zellij-tray.nu passes the session picked in the tray
