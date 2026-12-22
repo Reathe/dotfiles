@@ -815,5 +815,8 @@
   "matugenSpec": "dms",
   "matugenContrast": 0,
   "generateThemeAtStartup": true,
-  "matugenTemplateFirefox": true
+  "matugenTemplateFirefox": true,
+  "audioShowStreamDevices": true,
+  "audioMono": false,
+  "launcherUseOverlayLayer": true
 }
