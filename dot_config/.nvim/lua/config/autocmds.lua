@@ -44,3 +44,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end, { buffer = event.buf, desc = "Run Nushell Script" })
   end,
 })
+
+-- merge conflicts: the two versions side by side, the result below
+require("config.conflicts").setup()

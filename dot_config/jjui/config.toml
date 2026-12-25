@@ -74,3 +74,28 @@ revisions.refresh()
 action = "push_via_alias"
 scope = "git"
 key = "p"
+
+# Resolve the selected revision's conflicts in nvim. The lowest conflicted revision under it goes first: jj carries
+# that fix up, while fixing a higher one first makes the two collide
+[[actions]]
+name = "resolve_conflicts"
+lua = '''
+local out, err = jj({
+  "log", "--no-graph", "--ignore-working-copy", "-r", "roots(mutable() & conflicts() & ::" .. context.change_id() .. ")",
+  "-T", 'change_id.short() ++ "\\n"',
+})
+if err then
+  error(err)
+end
+local lowest = split_lines(out)[1]
+if not lowest then
+  flash("no conflict here or below")
+  return
+end
+exec_shell("jj resolve -r " .. lowest)
+'''
+
+[[bindings]]
+action = "resolve_conflicts"
+scope = "revisions"
+key = "x"

@@ -9,27 +9,8 @@ eol-conversion = "input"
 
 [ui]
 editor = "nvim"
-# Use merge-tools.meld.merge-args
-merge-editor = "nvim" # Or "vscode" or "vscodium" or "kdiff3" or "vimdiff"
-
-[merge-tools.nvim]
-merge-args = [
-  "-f",
-  "-d",
-  "$output",
-  "-M",
-  "$left",
-  "$base",
-  "$right",
-  "-c",
-  "wincmd J",
-  "-c",
-  "set modifiable",
-  "-c",
-  "set write",
-]
-program = "nvim"
-merge-tool-edits-conflict-markers = true # See below for an explanation
+merge-editor = ":editor"      # nvim on the conflicted file; unlike a merge tool, takes conflicts of 3 or more versions
+conflict-marker-style = "git" # what nvim reads to show the versions (dot_config/.nvim/lua/config/conflicts.lua)
 
 # Inside nvim (lazyjui), the colorscheme remaps terminal red/green to purple/blue: pin diffs to real ones
 [[--scope]]

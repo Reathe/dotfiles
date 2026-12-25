@@ -44,7 +44,8 @@ every push anyway, for those and a plain `jj git push`.
 "Testing" a change mostly means `chezmoi diff` / `chezmoi execute-template`, and for NixOS changes a
 `nixos-rebuild switch` (or `build`) that succeeds. A few pieces have tests, each printing `ok` or failing:
 `nu .tests/zellij-repair.nu` (zellij session repair), `nu .tests/wine-menu-cleanup.nu` (removing Wine launcher
-entries whose shortcut is gone), `nu .tests/wine-shared-saves.nu` (linking every Wine prefix's save folders to one place), `nu test-apply.nu` in
+entries whose shortcut is gone), `nu .tests/wine-shared-saves.nu` (linking every Wine prefix's save folders to one place),
+`nvim --clean --headless -l .tests/nvim-conflicts.lua` (nvim's merge conflict view, `dot_config/.nvim/lua/config/conflicts.lua`), `nu test-apply.nu` in
 `dot_config/dms/.plugins/nixPackages/` (its raf-user.nix edits and channel updates), and `claude plugin test` for
 the jj-log mod (on a copy with `dot_claude-plugin` renamed to `.claude-plugin`).
 
