@@ -107,6 +107,11 @@
     pulse.enable = true;
   };
 
+  services.hardware.openrgb = {
+    enable = true;
+    motherboard = "amd";
+  };
+
   # Install firefox.
   programs.firefox.enable = true;
 
