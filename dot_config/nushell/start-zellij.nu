@@ -22,6 +22,12 @@ def main [first: string = "welcome"] {
   # the background server inherits it and never closes it, so reading it to the end (complete) never returns.
   if $first == "welcome" {
     try { zellij --layout welcome attach --create-background welcome o+e> (null-device) }
+    # Right after boot the new session takes a moment to make its tab, and a client attached before then stays blank
+    # until a key is pressed
+    for _ in 1..50 {
+      if (zellij -s welcome action query-tab-names | complete | get stdout | str trim) != "" { break }
+      sleep 100ms
+    }
   }
   # Ghostty shows real images, but not through zellij: y (custom-commands.nu) leaves a request and ends this client, so
   # yazi runs here and the session comes back when it quits
