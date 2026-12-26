@@ -20,4 +20,7 @@
     settings.encoder = "nvenc";
     settings.adapter_name = "/dev/dri/by-path/pci-0000:01:00.0-render";
   };
+
+  # It tries its tray icon only once, and DMS hosts the tray.
+  systemd.user.services.sunshine.after = [ "dms.service" ];
 }
