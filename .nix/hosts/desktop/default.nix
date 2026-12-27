@@ -12,6 +12,7 @@
     ./sunshine.nix
     ./waydroid.nix
     ./windows-vm.nix
+    ./xbox-bluetooth-sync.nix
   ];
 
   # Define your hostname.
